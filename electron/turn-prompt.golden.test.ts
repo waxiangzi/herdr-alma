@@ -67,8 +67,8 @@ describe('assembleBasePrompt golden', () => {
             expect(chat.dynamicContext).toContain(s);
             expect(run.dynamicContext).not.toContain(s);
         }
-        expect(chat.once).toEqual(['<selfie_album>\nSELFIE\n</selfie_album>']);
-        expect(run.once).toBeUndefined();
+        expect(chat.once).toContain('<selfie_album>\nSELFIE\n</selfie_album>');
+        expect(run.once).toEqual(['<active_tasks>\nTASKS\n</active_tasks>']);
         for (const s of [
             'HEADLESS RUN',
             'LANGUAGE RULE',
@@ -78,7 +78,6 @@ describe('assembleBasePrompt golden', () => {
         ]) {
             expect(run.systemPrompt).toContain(s);
         }
-        expect(run.dynamicContext).toContain('TASKS');
         // The thread's own id and parent ride in the turn's context, so a
         // branch's system prompt is its source's (Discord: Kayphoon).
         expect(run.dynamicContext).toContain('PARENT');
@@ -94,9 +93,10 @@ describe('assembleBasePrompt golden', () => {
             const off = assembleBasePrompt(facts);
             const on = assembleBasePrompt({ ...facts, companionOff: false });
             expect(off.dynamicContext).not.toContain('EMOTION SYSTEM');
-            expect(off.once).toBeUndefined();
+            expect(off.once).toHaveLength(1);
+            expect(off.once?.[0]).toContain('<active_tasks>');
             expect(on.dynamicContext).toContain('EMOTION SYSTEM');
-            expect(on.once?.at(-1)).toContain('<selfie_album>');
+            expect(on.once?.some(block => block.startsWith('<selfie_album>'))).toBe(true);
             for (const s of ['You are Alma — not an assistant', 'PERSONALITY EVOLUTION', 'TRAVEL']) expect(off.systemPrompt).not.toContain(s);
             for (const s of ['<notification_protocol>', 'DEEP LINKS', 'SKILLS FIRST']) expect(off.systemPrompt).toContain(s);
             expect(off.systemPrompt).not.toContain('HEADLESS');

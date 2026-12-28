@@ -65,6 +65,9 @@ export function newOnceBlocks(once: readonly string[], earlier: readonly TurnCon
         for (let i = earlier.length - 1; i >= 0; i--) {
             if (earlier[i].dynamic.includes(`\n\n${tag}`)) return !earlier[i].dynamic.includes(`\n\n${block}`);
         }
+        if (block === '<active_tasks>\nACTIVE TASKS — No ongoing tasks.\n</active_tasks>') {
+            return earlier.some(c => c.dynamic.includes('\n\nACTIVE TASKS — '));
+        }
         return true;
     });
 }

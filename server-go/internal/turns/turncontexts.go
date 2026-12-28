@@ -95,7 +95,17 @@ next:
 			if strings.Contains(earlier[i].dynamic, "\n\n"+block) {
 				continue next
 			}
-			break
+			out = append(out, block)
+			continue next
+		}
+		if block == "<active_tasks>\nACTIVE TASKS — No ongoing tasks.\n</active_tasks>" {
+			for _, c := range earlier {
+				if strings.Contains(c.dynamic, "\n\nACTIVE TASKS — ") {
+					out = append(out, block)
+					break
+				}
+			}
+			continue
 		}
 		out = append(out, block)
 	}

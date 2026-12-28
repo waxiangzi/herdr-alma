@@ -327,13 +327,17 @@ func Assemble(f *Facts) Prompt {
 	if !plain && !f.ACP {
 		moodText, once = splitMood(f.Mood.EmotionPrompt, f.Mood.FatiguePrompt, p.SelfiePrompt)
 	}
+	tasks := strings.ReplaceAll(strings.TrimLeftFunc(p.ActiveTasksPrompt, jsonx.IsJSSpace), "</active_tasks>", "&lt;/active_tasks&gt;")
+	if tasks == "" {
+		tasks = "ACTIVE TASKS — No ongoing tasks."
+	}
+	once = append(once, "<active_tasks>\n"+tasks+"\n</active_tasks>")
 	dynamic := dateReminder +
 		moodText +
-		p.ActiveTasksPrompt +
 		p.FileMemoryContext +
 		threadNote
 	if f.ACP {
-		return Prompt{SystemPrompt: acpHead(f, osName, scaffold, dateAwareness, soul), DynamicContext: dynamic, FileMemoryContext: p.FileMemoryContext}
+		return Prompt{SystemPrompt: acpHead(f, osName, scaffold, dateAwareness, soul), DynamicContext: dynamic, FileMemoryContext: p.FileMemoryContext, Once: once}
 	}
 	if f.InfographicEnabled && !f.Headless {
 		sp.WriteString("\n" + infographicText)

@@ -698,7 +698,9 @@ Keep it casual and warm — you're getting to know your new owner, not running a
         (f.workspacePath ? `\n\nTHREAD ID - Your current thread ID is: ${f.threadId}. Use this when creating thread-specific files (e.g., .alma/todos-${f.threadId}.md).` : '') +
         parentThreadPrompt;
     const mood = plain ? { state: '', once: [] } : splitMood(emotionPrompt, fatiguePrompt, selfiePrompt);
-    const dynamicContext = `${dateReminder}${mood.state}${activeTasksPrompt}${fileMemoryContext}${threadNote}`;
+    const tasks = activeTasksPrompt.trimStart().replaceAll('</active_tasks>', '&lt;/active_tasks&gt;');
+    mood.once.push(`<active_tasks>\n${tasks || 'ACTIVE TASKS — No ongoing tasks.'}\n</active_tasks>`);
+    const dynamicContext = `${dateReminder}${mood.state}${fileMemoryContext}${threadNote}`;
 
     // An ACP agent: identity, system info, the persona files the user wrote
     // about themselves and their rules, and the alma CLI. Alma's own agent
@@ -717,7 +719,7 @@ Keep it casual and warm — you're getting to know your new owner, not running a
             ACP_ALMA_CLI_PROMPT +
             (f.poweredByAlma === true ? POWERED_BY_ALMA_PROMPT : '') +
             formatChannelBindingPrompt(f.channelBindingPrompt);
-        return { systemPrompt: acpPrompt, dynamicContext, fileMemoryContext };
+        return { systemPrompt: acpPrompt, dynamicContext, fileMemoryContext, once: mood.once };
     }
 
     // Default to false since LLMs often generate incorrect Infographic DSL syntax
