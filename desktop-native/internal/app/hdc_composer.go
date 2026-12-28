@@ -219,6 +219,7 @@ func (a *App) hdcUpload(ps *hdcPaneSt, d *hdcDraft, f hdcFile, name string, imag
 		d.atts = append(d.atts, att)
 	}
 	b := ps.sel.Backend
+	pane, machine := ps.sel.Pane.ID, ps.sel.Machine
 	go func() {
 		data := f.data
 		var err error
@@ -233,7 +234,11 @@ func (a *App) hdcUpload(ps *hdcPaneSt, d *hdcDraft, f hdcFile, name string, imag
 		path := ""
 		if err == nil {
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
-			path, err = b.Upload(ctx, data, f.mime, name)
+			if machine != "" {
+				path, err = b.UploadToPane(ctx, pane, machine, data, f.mime, name)
+			} else {
+				path, err = b.Upload(ctx, data, f.mime, name)
+			}
 			cancel()
 		}
 		a.update(func() {
