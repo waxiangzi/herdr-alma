@@ -1811,7 +1811,7 @@ Usage:
   alma board set <board> --sync-project <number|owner/number|owner/repo/number|URL|off> [--project-field F] [--project-map todo=X,doing=Y,review=Z,done=W|off]   Sync the board with a GitHub Project (gh needs \`gh auth refresh -s project\`) or a Gitea 28+ project board (gt): items come in as cards by their Status, a card moved here moves its item, and the later move wins
   alma board item <card>               Add a card to the board's project: as its issue, or as a draft (Gitea: issues only)
   alma personal                        Personal agent: main conversation, today's spend, waiting approvals
-  alma personal dispatch [--title T] [--model provider:model] [--effort e] <task>   Hand a big job to its own work thread (on that model; the default model is left as it is); its conclusion comes back here
+  alma personal dispatch [--title T] [--model provider:model] [--effort e] (<task> | --stdin)   Hand a big job to its own work thread (on that model; the default model is left as it is); its conclusion comes back here
   alma personal send <id> [--effort E] <message>   Add to, change or ask a job already handed off (it takes it at once, or picks the job up again)
   alma personal stop <id> | --all      Stop a background run, or every running one; nothing from it is posted
   alma personal progress <line>        Inside a dispatched run: report a milestone to the main conversation
@@ -10809,14 +10809,20 @@ Without --squad: the squad of the project this folder is in.`;
             const title = flag('--title');
             const model = flag('--model');
             const reasoningEffort = flag('--reasoning-effort') ?? flag('--effort');
-            const task = rest.join(' ').trim();
-            if (!task) {
-                console.error('Usage: alma personal dispatch [--title "<short title>"] [--model <provider:model>] [--effort <level>] "<full task>"');
+            const stdin = rest.includes('--stdin');
+            if (stdin && (rest.length !== 1 || process.stdin.isTTY)) {
+                console.error('Pass the task only through redirected or piped standard input when using --stdin.');
+                process.exit(1);
+            }
+            const task = stdin ? _fs.readFileSync(0, 'utf8') : rest.join(' ').trim();
+            if (!task.trim()) {
+                console.error('Usage: alma personal dispatch [--title "<short title>"] [--model <provider:model>] [--effort <level>] ("<full task>" | --stdin)');
                 process.exit(1);
             }
             const run = await api('POST', '/api/personal/dispatch', {
                 title,
                 task,
+                ...(stdin ? { preserveTaskWhitespace: true } : {}),
                 model,
                 ...(reasoningEffort ? { reasoningEffort } : {}),
                 sourceThreadId: process.env.ALMA_THREAD_ID || undefined,
