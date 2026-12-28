@@ -216,3 +216,22 @@ func TestWorktreeOfAWslWorkspace(t *testing.T) {
 		t.Errorf("no worktree: %s", js(objOf(res)))
 	}
 }
+
+func TestRenameSyncedTabPersistsInLayout(t *testing.T) {
+	for _, spaces := range [][]any{nil, {obj("id", "remote", "tabs", []any{})}} {
+		src, hc := wslTabs(spaces, []any{obj("address", "mini/t7", "state", "live", "cwd", "/srv/app", "labels", obj(SpaceLabel, "remote", TabLabel, "synced"))})
+		for _, name := range []string{"Review", "Updated review"} {
+			if _, err := src.Call("tab.rename", obj("tab_id", "hc:synced", "label", name), 5*time.Second); err != nil {
+				t.Fatal(err)
+			}
+			saved := spacesOf(hc.doc)
+			if len(saved) != 1 {
+				t.Fatalf("expected one workspace, got %s", js(hc.doc))
+			}
+			tabs, _ := val(objOf(saved[0]), "tabs").([]any)
+			if len(tabs) != 1 || val(objOf(tabs[0]), "name") != name {
+				t.Fatalf("rename did not persist: %s", js(hc.doc))
+			}
+		}
+	}
+}

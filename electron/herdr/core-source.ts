@@ -2827,12 +2827,23 @@ export class HerdrCoreSource {
                 return { workspace: { workspace_id: coreId(id) }, root_pane: { pane_id: coreId(address) } };
             }
 
-            case 'tab.rename':
-                await this.findTab(String(params.tab_id ?? ''));
+            case 'tab.rename': {
+                const { space, tab } = await this.findTab(String(params.tab_id ?? ''));
                 return this.editLayout(spaces => {
-                    for (const s of spaces) for (const t of s.tabs ?? []) if (t.id === fromCoreId(String(params.tab_id))) t.name = String(params.label ?? '');
+                    const name = String(params.label ?? '');
+                    for (const s of spaces) {
+                        const existing = s.tabs?.find(t => t.id === tab.id);
+                        if (existing) {
+                            existing.name = name;
+                            return { ok: true };
+                        }
+                    }
+                    const target = spaces.find(s => s.id === space.id);
+                    if (target) (target.tabs ??= []).push({ ...tab, name });
+                    else spaces.push({ ...space, tabs: [{ ...tab, name }] });
                     return { ok: true };
                 });
+            }
 
             case 'workspace.rename': {
                 const space = await this.findSpace(String(params.workspace_id ?? ''));

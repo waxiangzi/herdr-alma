@@ -949,19 +949,33 @@ func (s *CoreSource) callCore(method string, p *jsonx.Object, timeout time.Durat
 		return obj("workspace", obj("workspace_id", coreID(id)), "root_pane", obj("pane_id", coreID(address))), nil
 
 	case "tab.rename":
-		if _, _, err := s.findTab(paramStr(p, "tab_id")); err != nil {
+		space, tab, err := s.findTab(paramStr(p, "tab_id"))
+		if err != nil {
 			return nil, err
 		}
-		want := fromCoreID(jsString(p, "tab_id"))
 		return s.editLayout(func(spaces []any) ([]any, any) {
+			var target *jsonx.Object
 			for _, v := range spaces {
-				tabs, _ := val(objOf(v), "tabs").([]any)
+				sp := objOf(v)
+				if val(sp, "id") == val(space, "id") {
+					target = sp
+				}
+				tabs, _ := val(sp, "tabs").([]any)
 				for _, tv := range tabs {
-					if t := objOf(tv); t != nil && val(t, "id") == want {
+					if t := objOf(tv); t != nil && val(t, "id") == val(tab, "id") {
 						t.Set("name", paramStr(p, "label"))
+						return spaces, okResult()
 					}
 				}
 			}
+			tab.Set("name", paramStr(p, "label"))
+			if target == nil {
+				target = space.Clone()
+				target.Set("tabs", []any{})
+				spaces = append(spaces, target)
+			}
+			tabs, _ := val(target, "tabs").([]any)
+			target.Set("tabs", append(tabs, tab))
 			return spaces, okResult()
 		})
 
