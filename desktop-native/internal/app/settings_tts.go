@@ -232,6 +232,9 @@ func (a *App) ttsVoiceRow(c *ui.Context, p *theme.Palette, st *ttsState, v ttsVo
 		control: func() {
 			switch {
 			case downloading:
+				if g5Button(c.Key("cancel-download"), p, g5Btn{v: g5Outline, sm: true, icon: siX, iconSize: 9.75, title: T("common.cancel", "Cancel")}, T("common.cancel", "Cancel")).Clicked() {
+					a.ttsCancelModel(st, v.lang)
+				}
 				label := T("settings.readAloud.starting", "Starting…")
 				if hasDL {
 					if dl.loading {
@@ -324,6 +327,16 @@ func (a *App) ttsEnsure(st *ttsState, lang string, fromRow bool) {
 			if fromRow {
 				delete(st.requested, lang)
 			}
+			a.ttsRefresh(st)
+		})
+	}()
+}
+
+func (a *App) ttsCancelModel(st *ttsState, lang string) {
+	go func() {
+		_ = a.client.TTSCancelModel(a.ctx, lang)
+		a.update(func() {
+			delete(st.requested, lang)
 			a.ttsRefresh(st)
 		})
 	}()

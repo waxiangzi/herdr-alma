@@ -246,6 +246,7 @@ async function ensureAssets(spec: AssetSpec, progress?: DownloadProgress, signal
             break;
         } catch (err) {
             lastErr = err;
+            if (signal?.aborted) throw err;
             console.warn(`[tts] download from ${url} failed:`, err instanceof Error ? err.message : err);
         }
     }
