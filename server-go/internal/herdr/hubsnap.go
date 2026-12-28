@@ -31,7 +31,7 @@ const (
 var coreAgents = map[string]bool{}
 
 func init() {
-	for _, a := range []string{"claude", "codex", "pi", "opencode", "gemini", "amp", "droid", "cursor", "copilot", "kiro", "agy", "qodercli", "qwen", "kimi", "grok", "hermes", "mastracode", "devin", "cline", "kilo", "omp", "letta", "goose", "crush"} {
+	for _, a := range []string{"claude", "codex", "pi", "opencode", "gemini", "amp", "droid", "cursor", "copilot", "kiro", "agy", "qodercli", "dim", "qwen", "kimi", "grok", "hermes", "mastracode", "devin", "cline", "kilo", "omp", "letta", "goose", "crush"} {
 		coreAgents[a] = true
 	}
 }
@@ -45,6 +45,8 @@ var coreAliases = map[string]string{
 	"antigravity-cli": "agy",
 	"qoder":           "qodercli",
 	"qoderclicn":      "qodercli",
+	"dima":            "dim",
+	"dimcode":         "dim",
 	"kilo-code":       "kilo",
 	"kilocode":        "kilo",
 	"open-code":       "opencode",
@@ -77,6 +79,7 @@ var (
 		"@earendil-works/pi-coding-agent": "pi",
 		"@google/gemini-cli":              "gemini",
 		"opencode-ai":                     "opencode",
+		"dimcode-alpha":                   "dim",
 		"@sourcegraph/amp":                "amp",
 		"happy-coder":                     "happy",
 		"@musistudio/claude-code-router":  "ccr",
