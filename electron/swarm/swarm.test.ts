@@ -159,6 +159,20 @@ describe('SwarmService', () => {
         expect(branch).toMatch(/^swarm\/team\/swarm\/parser-/);
         expect(worker.text).toContain(`(branch ${branch})`);
     });
+    it('does not create a coordinator swarm when explicit agent validation fails', async () => {
+        await expect(svc.add({ pane: 'w1:p1', name: 'reviewer', brief: 'Review the design.', agent: 'unsupported-agent' })).rejects.toThrow(/--agent is one of/);
+        expect(svc.snapshot({ pane: 'w1:p1' })).toEqual({ swarm: null });
+        expect(herdr.starts).toHaveLength(0);
+    });
+
+    it('retains the exact pane ID from a not-started error wrapped in Markdown', async () => {
+        herdr.fail = "not_started: Look at that chat (`alma herdr read --pane hc:t42`): the task may still be sitting in its input box";
+        const r = await svc.add({ pane: 'w1:p1', name: 'reviewer', brief: 'Review the design.' });
+        expect(r.errors).toHaveLength(1);
+        const snapshot = svc.snapshot({ pane: 'w1:p1' }) as { members: { name: string; pane: string }[] };
+        expect(snapshot.members.find(m => m.name === 'reviewer')?.pane).toBe('hc:t42');
+    });
+
     it('makes the first adder coordinator and posts the brief publicly', async () => {
         const r = await svc.add({ pane: 'w1:p1', name: 'parser', brief: 'You own src/parser.rs.', title: 'Parser rewrite' });
         expect(r.added).toEqual([{ name: 'parser', pane: 'w1:p2' }]);

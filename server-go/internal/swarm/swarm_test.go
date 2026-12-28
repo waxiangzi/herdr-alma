@@ -731,6 +731,36 @@ func TestLoadSkipsTornLines(t *testing.T) {
 	}
 }
 
+func TestAddValidatesExplicitAgentBeforeCreatingSwarm(t *testing.T) {
+	r := newRig(t)
+	_, err := r.svc.Add(obj("pane", "w1:p1", "name", "reviewer", "brief", "Review the design.", "agent", "unsupported-agent"))
+	var se *Error
+	if !errors.As(err, &se) || se.Code != "bad_agent" {
+		t.Fatalf("expected bad_agent, got %v", err)
+	}
+	if snap := r.snap("pane", "w1:p1"); snap["swarm"] != nil {
+		t.Fatalf("invalid request created a swarm: %#v", snap)
+	}
+	if len(r.herdr.startsCopy()) != 0 {
+		t.Fatal("invalid request started a worker")
+	}
+}
+
+func TestAddKeepsPaneIDFromNotStartedMarkdownMessage(t *testing.T) {
+	r := newRig(t)
+	r.herdr.fail = "not_started: Look at that chat (`alma herdr read --pane hc:t42`): the task may still be sitting in its input box"
+	res, err := r.svc.Add(obj("pane", "w1:p1", "name", "reviewer", "brief", "Review the design."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Errors) != 1 {
+		t.Fatalf("expected one start error, got %#v", res.Errors)
+	}
+	if got := member(r.snap("pane", "w1:p1"), "reviewer")["pane"]; got != "hc:t42" {
+		t.Fatalf("recovered pane ID = %#v, want hc:t42", got)
+	}
+}
+
 func TestRoutes(t *testing.T) {
 	r := newRig(t)
 	reg := router.New("")
