@@ -746,6 +746,48 @@ func TestAddValidatesExplicitAgentBeforeCreatingSwarm(t *testing.T) {
 	}
 }
 
+func TestAddRejectsInvalidRequestBeforeCreatingSwarm(t *testing.T) {
+	for _, tc := range []struct {
+		name, code string
+		input      *jsonx.Object
+		noCwd      bool
+	}{
+		{"bad_workspace", "bad_workspace", obj("workspace", "unsupported"), false},
+		{"no_cwd", "no_cwd", obj("workspace", "branch"), true},
+		{"no_channel", "no_channel", obj("channels", []any{"missing"}), false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := newRig(t)
+			if tc.noCwd {
+				r.herdr.panes[0].cwd = ""
+			}
+			tc.input.Set("pane", "w1:p1")
+			tc.input.Set("name", "reviewer")
+			tc.input.Set("brief", "Review the design.")
+			_, err := r.svc.Add(tc.input)
+			var se *Error
+			if !errors.As(err, &se) || se.Code != tc.code {
+				t.Fatalf("expected %s, got %v", tc.code, err)
+			}
+			if snap := r.snap("pane", "w1:p1"); snap["swarm"] != nil {
+				t.Fatalf("invalid request created a swarm: %#v", snap)
+			}
+			if len(r.herdr.startsCopy()) != 0 {
+				t.Fatal("invalid request started a worker")
+			}
+			entries, err := os.ReadDir(r.dir)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, e := range entries {
+				if strings.HasPrefix(e.Name(), "sw_") {
+					t.Fatalf("invalid request left board files: %s", e.Name())
+				}
+			}
+		})
+	}
+}
+
 func TestAddKeepsPaneIDFromNotStartedMarkdownMessage(t *testing.T) {
 	r := newRig(t)
 	r.herdr.fail = "not_started: Look at that chat (`alma herdr read --pane hc:t42`): the task may still be sitting in its input box"

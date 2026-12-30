@@ -101,6 +101,7 @@ func (s *Service) Add(b *jsonx.Object) (*AddResult, error) {
 
 	s.mu.Lock()
 	st, adder := s.memberOf(pane)
+	created := false
 	if st == nil {
 		sp := panes[pane]
 		if sp == nil {
@@ -118,17 +119,20 @@ func (s *Service) Add(b *jsonx.Object) (*AddResult, error) {
 		}
 		st = &State{ID: newID(), Title: title, CreatedAt: now, UpdatedAt: now, WorkspaceID: sp.WorkspaceID, Cwd: sp.Cwd, Channels: []Channel{{Name: Main}}, Monitor: &Monitor{}, NextSeq: 1}
 		st.Members.Set(&Member{Name: Coordinator, Role: "coordinator", PaneID: pane, Agent: agent, Channels: []string{Main}, JoinedAt: now})
-		s.swarms[st.ID] = st
-		s.order = append(s.order, st.ID)
-		s.posts[st.ID] = []*Post{}
-		s.save(st)
+		created = true
 		adder = st.Members.Get(Coordinator)
 	}
 	res, started, err := s.addMembers(st, adder, b, name, brief, tasks, n, wanted)
-	s.mu.Unlock()
 	if err != nil {
+		s.mu.Unlock()
 		return nil, err
 	}
+	if created {
+		s.swarms[st.ID] = st
+		s.order = append(s.order, st.ID)
+	}
+	s.save(st)
+	s.mu.Unlock()
 
 	out := make([]startOutcome, len(started))
 	var wg sync.WaitGroup
@@ -289,7 +293,6 @@ func (s *Service) addMembers(st *State, adder *Member, b *jsonx.Object, name, br
 	}
 	// The brief post was written before they existed: it names them now.
 	bp.To = Recipients(st, adder.Name, ParseMentions(bp.Text))
-	s.save(st)
 	return &AddResult{Swarm: st.ID, Added: []Added{}, Errors: []string{}}, jobs, nil
 }
 
