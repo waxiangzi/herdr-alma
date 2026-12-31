@@ -42,6 +42,7 @@ func init() {
 		"chat.autoCompact.summaryModel":        "",
 		"ui.chatWidth":                         ccwDefault,           // ccw_chatwidth.go: a reading column
 		"ui.replyStyle":                        msgReplyStyleDefault, // msg_classic_prose.go
+		vbGlassPath:                            true,                 // vb_window.go: macOS translucent glass
 		msgStrongPath:                          "",                   // msg_strong_color.go: the theme's ink
 	} {
 		if _, ok := settingsDefaults[k]; !ok {
@@ -55,7 +56,7 @@ func init() {
 // outside the window (models, language) stay as they are.
 var settingsResetPaths = map[string][]string{
 	"general": {
-		"security.autoApproveToolRequests", "security.askOnlyForHighRiskCommands", "general.quickChatHideOnBlur", "general.autoStart",
+		"security.autoApproveToolRequests", cmpPermDefaultPath, "security.askOnlyForHighRiskCommands", "general.quickChatHideOnBlur", "general.autoStart",
 		minimizeToTrayPath, "general.closeToTray", "general.analyticsEnabled", "general.startMinimized",
 		"general.hideDockIcon", "general.dockIconWithWindows", "general.hideTrayIcon", "general.trayIconStyle", "general.quickChatInjectScreenContext",
 		"general.quickChatClickThroughDefault", "general.chatNotifications", "general.herdrNotifications", "general.notificationSound", "general.notificationsStay", "general.systemNotifications", leadMutePath, leadNeedsYouPath,
@@ -65,7 +66,7 @@ var settingsResetPaths = map[string][]string{
 	"ui": {
 		"general.theme", "ui.fontFamily", "ui.codeFontFamily", "ui.fontSize", "ui.density", "ui.sidebarMode", "ui.projectThreadSort", leadUnreadPath,
 		"ui.showLineNumbers", "ui.wordWrap", "ui.showEditDiffPreview",
-		"ui.showMinimap", "ui.useSystemCaret", "ui.sidebarSwitcherTrack", hdsMergePath, leadFoldPath, botDMChatViewPath, "ui.largeWindowCorners", "ui.sidebarWidth", "ui.artifactPanelWidth", "ui.chatWidth", "ui.replyStyle", msgStrongPath,
+		"ui.showMinimap", "ui.useSystemCaret", "ui.sidebarSwitcherTrack", hdsMergePath, leadFoldPath, botDMChatViewPath, "ui.largeWindowCorners", vbGlassPath, "ui.sidebarWidth", "ui.artifactPanelWidth", "ui.chatWidth", "ui.replyStyle", msgStrongPath,
 		"ui.haptics.enabled", "ui.haptics.style", "ui.haptics.strength",
 		"terminal.fontFamily", "terminal.fontSize", "terminal.persistTerminals", "terminal.cursorBlink",
 		"terminal.confirmClose",
@@ -79,6 +80,7 @@ var settingsResetPaths = map[string][]string{
 		"chat.singleDollarTextMath", "chat.infographicEnabled", "chat.companionEnabled", "chat.sidebarAlmaCard", "chat.browserAutoPip", "chat.browserPipAboveApps", "tools.hashlineEdit",
 		"chat.followUpBehavior", "chat.agentFollowUpBehavior", "chat.imageOffloadAt",
 		"chat.maxTurnMinutes", "chat.maxTurnCostUsd", "chat.acpIdleTimeoutMinutes", "chat.acpMaxIdleSessions",
+		"chat.codexEphemeralChats", "chat.codexEphemeralScheduled",
 		"chat.listUnpickedSkills", "chat.autoSelectWaitSeconds",
 	},
 	"whisper": {"whisper.enabled", "whisper.model", "whisper.language", "tts.autoReadReplies", "tts.readNotifications"},

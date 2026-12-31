@@ -163,7 +163,7 @@ func (a *App) persMakeMain(id string) {
 func (a *App) persMakeMainOffer(t *api.Thread) bool {
 	s := &a.sb.pers
 	return a.client != nil && t != nil && t.ID != "" && t.ID != s.id && (s.id != "" || s.none) &&
-		!a.selectMode && !sbIsCron(t) && !ux38Archived(t)
+		!a.selectMode && !sbIsRun(t) && !ux38Archived(t)
 }
 
 // persMainSet takes a new main thread into the card and the lists.
@@ -262,6 +262,29 @@ func (a *App) persNewMain(fromSettings bool) {
 			}
 		})
 	}()
+}
+
+// persMainName is who answers in Alma's main conversation, Alma or the name
+// she was given: what its notifications are titled, as on the phones, for its
+// own title is some old topic (X: @T_t__biu). "" for any other conversation.
+func (a *App) persMainName(threadID string) string {
+	var bot *api.BotProfile
+	for i := range a.bots.bots {
+		if b := &a.bots.bots[i]; b.IsDefault {
+			bot = b
+			break
+		}
+	}
+	dm := bot != nil && bot.DmThreadID != nil && *bot.DmThreadID == threadID
+	if threadID == "" || threadID != a.sb.pers.id && !(a.sb.pers.id == "" && dm) {
+		return ""
+	}
+	if bot != nil {
+		if n := strings.TrimSpace(bot.Name); n != "" {
+			return n
+		}
+	}
+	return "Alma"
 }
 
 // persMainUnused is whether Alma's conversation id is a New Chat that was

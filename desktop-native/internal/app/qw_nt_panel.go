@@ -682,7 +682,7 @@ func (a *App) qwNtFrame(c *ui.Context, p *theme.Palette, it *qwNtItem, ww float3
 		it.presented = true // onPresented: nothing listens natively
 	}
 
-	frame.TransformOrigin((qwNtHitPad+qwNtCardW/2)/(qwNtCardW+qwNtHitPad), 0).
+	frame.TransformOrigin((qwNtHitPad+qwNtCardW/2.0)/(qwNtCardW+qwNtHitPad), 0).
 		Translate(x, y).Scale(scale, scale).Opacity(opacity).Cursor(ui.CursorGrab)
 	vbNtRegion(it, frame.LayoutBounds(), x, y, scale, opacity) // vb_window.go: the material under the card
 	if blur > 0.01 {

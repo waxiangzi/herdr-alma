@@ -79,7 +79,8 @@ struct SettingsView: View {
             case nil: Text("Connected").foregroundStyle(Theme.accent)
             }
         case .connecting: Text("Connecting…").foregroundStyle(.secondary)
-        case .offline(let m): Text(m).foregroundStyle(Theme.Status.waiting)
+        // One line: the row under Connection has the rest.
+        case .offline(let m): Text(app.relaySignInBlocks ? app.relaySignIn?.title ?? m : m).foregroundStyle(Theme.Status.waiting)
         case .unpaired: Text("Not paired").foregroundStyle(.secondary)
         }
     }
@@ -148,6 +149,15 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                // First, seen as Settings opens (X: @KoKoQwQ46).
+                if app.pairing != nil {
+                    Section {
+                        NavigationLink("Quota left") { QuotaPage() }
+                            .accessibilityIdentifier("settings.quota")
+                        NavigationLink("Usage") { UsagePage() }
+                            .accessibilityIdentifier("settings.usage")
+                    }
+                }
                 Section {
                     ForEach(app.pairings) { p in
                         Button {
@@ -213,6 +223,7 @@ struct SettingsView: View {
                 }
                 if let p = app.pairing {
                     Section(app.pairings.count > 1 ? p.title : String(localized: "Connection")) {
+                        RelaySignInRow()
                         LabeledContent("Host", value: p.link.host)
                         LabeledContent("Encryption", value: p.link.e2e ? String(localized: "End-to-end") : String(localized: "Transport only"))
                         LabeledContent("Paired", value: p.pairedAt.formatted(date: .abbreviated, time: .shortened))
@@ -302,10 +313,6 @@ struct SettingsView: View {
                                     : String(localized: "\(app.bots.bots.count) bots · \(app.bots.rooms.count) rooms"))
                             }
                         }
-                        NavigationLink("Quota left") { QuotaPage() }
-                            .accessibilityIdentifier("settings.quota")
-                        NavigationLink("Usage") { UsagePage() }
-                            .accessibilityIdentifier("settings.usage")
                         NavigationLink {
                             SharedPagesSettings()
                         } label: {
@@ -318,6 +325,7 @@ struct SettingsView: View {
                         }
                         .accessibilityIdentifier("settings.sharedPages")
                         BackgroundModelRow(kind: .tool)
+                        DefaultToolModeRow()
                     }
                     Section {
                         ChatSortPicker(layout: .projects, title: String(localized: "Projects"))
@@ -541,6 +549,7 @@ struct SettingsView: View {
             await update
             _ = await sleep
         }
+        .modifier(ToolModeRefresh(id: app.api == nil ? nil : ToolModes.newChat))
         // Restarts when a device is added, forgotten or switched to.
         .task(id: app.pairings.map(\.id) + [app.pairing?.id ?? ""]) { await watchPresence() }
         // No `.preferredColorScheme` here: the window's override (Appearance)

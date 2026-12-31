@@ -172,8 +172,26 @@ import java.nio.ByteBuffer
 import java.util.UUID
 import kotlin.math.abs
 
+/** The pane's workspace as the title shows it: its name after its mark
+ *  (iOS: `AgentPaneView.Space`). */
+internal data class PaneSpace(
+    val title: String,
+    /** The project's own logo, as this computer's Alma found it. */
+    val icon: androidx.compose.ui.graphics.ImageBitmap?,
+    val letter: String,
+) {
+    companion object {
+        fun of(ws: HerdrWorkspace, icons: Map<String, androidx.compose.ui.graphics.ImageBitmap>) =
+            PaneSpace(ws.title, ws.ids.firstNotNullOfOrNull { icons[it] }, spaceLetter(ws.label))
+    }
+}
+
 /** A pane's part of herdr's state that its page shows. */
-private data class PaneHere(val pane: HerdrPane, val name: String, val workspace: String?)
+private data class PaneHere(
+    val pane: HerdrPane, val name: String, val workspace: PaneSpace?,
+    /** The other computer the pane runs on (HerdrWorkspace.machine): its files go there and its pictures are read there (postmortem/798). */
+    val machine: String?,
+)
 
 @Composable
 fun AgentPaneView(paneID: String) {
@@ -274,7 +292,9 @@ fun AgentPaneView(paneID: String) {
     // the page hears only of changes to its own part.
     val here by remember(agents, paneID) {
         derivedStateOf {
-            agents?.snapshot?.let { s -> s.pane(paneID)?.let { PaneHere(it, s.name(it), s.workspace(it.workspaceID)?.title) } }
+            // The logos of the pane's own computer: two computers'
+            // workspaces can have the same id.
+            agents?.snapshot?.let { s -> s.pane(paneID)?.let { s.workspace(it.workspaceID).let { ws -> PaneHere(it, s.name(it), ws?.let { w -> PaneSpace.of(w, agents.workspaceIcons) }, ws?.machine) } } }
         }
     }
     val live = here?.pane
@@ -339,7 +359,7 @@ fun AgentPaneView(paneID: String) {
 
     Box(Modifier.fillMaxSize().background(ground)) {
         if (agents != null && pane != null) {
-            CompositionLocalProvider(LocalLightbox provides lightbox) {
+            CompositionLocalProvider(LocalLightbox provides lightbox, LocalHerdrMachine provides shown(pane)?.machine) {
                 // `.transition(.blurReplace)`
                 AnimatedContent(
                     current,
@@ -458,7 +478,7 @@ fun AgentPaneView(paneID: String) {
                                 TitleToken("Reconnecting…") { Spinner(SpinnerSize.mini, Sys.secondaryLabel) }
                             } else {
                                 if (pane.agent != null) TitleToken(pane.agentStatus.label, firm = true) { AgentStatusDot(pane.agentStatus) }
-                                shown(pane)?.workspace?.let { TitleToken(it, "folder.fill") }
+                                shown(pane)?.workspace?.let { ws -> TitleToken(ws.title) { WorkspaceMark(ws.icon, ws.letter) } }
                                 AgentGlyph(pane.agent, size = 10.dp)
                                 pane.effectivePermissionMode?.let { PermissionMark(it) }
                             }
@@ -918,6 +938,11 @@ private fun AgentChatView(
         val p = latestPane
         if (!HerdrResend.begin(p.id)) return false
         val stop = p.agentStatus == AgentStatus.Working || p.agentStatus == AgentStatus.Blocked
+        // As the composer sends: shown at once, the old turn gone. It is
+        // back when the conversation didn't go (AgentRedo.kt).
+        val shown = model.redo(messageID, edited ?: AgentQueued.display(original))
+        sentCount += 1
+        ripple.fire()
         sendScope.launch {
             try {
                 val done = try {
@@ -925,6 +950,7 @@ private fun AgentChatView(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Throwable) {
+                    model.unsend(shown)
                     if (edited != null && HerdrResend.gone(e)) {
                         // Nothing left to put it in place of: the words go
                         // back to the field, to send as a new message.
@@ -938,13 +964,11 @@ private fun AgentChatView(
                     restoredPrompt = RestoredPrompt("", error = HerdrResend.errorText(e))
                     return@launch
                 }
+                val message = edited ?: AgentQueued.display(done.text.ifEmpty { original })
+                model.wentBack(shown, message, sendScope)
                 // The agent goes on in a session cut before the message:
                 // the chat is read again from it.
                 model.startOver()
-                val message = edited ?: AgentQueued.display(done.text.ifEmpty { original })
-                val shown = model.send(message)
-                sentCount += 1
-                ripple.fire()
                 val outcome = try {
                     HerdrSendOutcome.of(agents.promptWhenReady(p.id, message))
                 } catch (e: CancellationException) {
@@ -1278,8 +1302,9 @@ private fun AgentChatView(
     LaunchedEffect(restart?.started) {
         if (restart != null) agents.anchorRestart(pane.id, model.items.lastOrNull()?.id)
     }
-    DisposableEffect(model) {
-        lightbox.gallery = { model.items.flatMap { it.imageURLs } }
+    val machine = LocalHerdrMachine.current
+    DisposableEffect(model, machine) {
+        lightbox.gallery = { model.items.flatMap { it.imageURLs(machine) } }
         onDispose { }
     }
 
@@ -1815,7 +1840,8 @@ private fun AgentTranscript(
     val sendingIDs = sending.map { it.id }.toSet()
     LaunchedEffect(sendingIDs) {
         val fresh = sendingIDs - sendingSeen
-        turnOpeners = turnOpeners.intersect(sendingIDs) + (if (latestWorking) emptySet() else fresh)
+        // One sent again opens a turn too: the one at work is gone.
+        turnOpeners = turnOpeners.intersect(sendingIDs) + (if (latestWorking) fresh.intersect(setOfNotNull(model.redoing)) else fresh)
         sendingSeen = sendingIDs
     }
     val turn = remember(model.items, sending, turnOpeners) { AgentChatGroup.turn(model.items, sending, turnOpeners) }
@@ -3596,6 +3622,8 @@ private fun AgentComposer(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    /** The other computer the pane runs on, where what is attached goes. */
+    val machine by rememberUpdatedState(LocalHerdrMachine.current)
     var text by remember { mutableStateOf("") }
     val attachments = remember { mutableStateListOf<ComposerAttachment>() }
     var sending by remember { mutableStateOf(false) }
@@ -3806,7 +3834,7 @@ private fun AgentComposer(
         attachments.add(attachment)
         Haptics.selection()
         try {
-            attachment.path = agents.upload(body, mime, name)
+            attachment.path = agents.upload(body, mime, name, machine)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
@@ -3829,7 +3857,7 @@ private fun AgentComposer(
             if (attachments.none { it.id == attachment.id }) return
             attachment.thumbnail = v.thumbnail?.let { thumbnail(it) }
             attachment.name = v.name
-            attachment.path = agents.upload(v.file, "video/mp4", v.name)
+            attachment.path = agents.upload(v.file, "video/mp4", v.name, machine)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
@@ -4766,9 +4794,11 @@ internal fun AttachmentPreview(a: ComposerAttachment) {
         val path = a.path
         if (a.fetches && path != null) {
             val api = LocalApp.current?.api(LocalHerdrComputer.current)
+            val machine = LocalHerdrMachine.current
             // Without the picture the tile has the file's name.
             LaunchedEffect(a, api) {
-                a.thumbnail = me.yetone.alma.support.ImageCache.image(HerdrMedia.url(path), api)?.asImageBitmap()
+                a.thumbnail = (listOf(HerdrMedia.url(path, machine)) + HerdrMedia.fallback(path, machine))
+                    .firstNotNullOfOrNull { me.yetone.alma.support.ImageCache.image(it, api) }?.asImageBitmap()
                 a.fetches = false
             }
         }

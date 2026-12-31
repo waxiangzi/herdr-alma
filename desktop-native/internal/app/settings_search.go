@@ -260,6 +260,7 @@ var settingsExtra = []struct {
 	{"about", "settings-about-update-schedule", "settings.about.schedule.title", "Check for updates", "update updates schedule daily time interval manual 更新 检查 每天 アップデート 毎日", ""},
 	{"about", "settings-about-auto-restart", "settings.about.autoRestart", "Restart automatically after updating", "update restart relaunch automatic 更新 重启 自动 再起動", ""},
 	{"about", "settings-about-auto-download", "settings.about.autoDownload", "Download updates automatically", "update download automatic 更新 下载 ダウンロード", ""},
+	{"about", mobileAppAnchor, "settings.about.mobileApp", "Mobile app", "mobile phone tablet iphone ipad ios android apk testflight qr code download install app 手机 平板 安卓 苹果 下载 安装 二维码 扫码 手機 下載 安裝 スマホ スマートフォン アプリ ダウンロード 휴대폰 앱 다운로드 телефон приложение скачать telefon indir điện thoại tải", ""},
 	{"general", "settings-general-analytics", "settings.general.analytics.enable", "Enable anonymous analytics", "analytics telemetry privacy", ""},
 	{"chat", "settings-chat-selection-actions", "settings.chat.selectionActions.title", "Ask about selected text", "selection actions selected text", ""},
 	{"chat", "settings-chat-auto-settle", "settings.chat.autoSettle.title", "Mark inactive threads Done", "auto settle inactive done inbox", ""},
@@ -279,6 +280,7 @@ var settingsExtra = []struct {
 	{"ui", "settings-ui-terminal-font-size", "settings.ui.terminalFontSize", "Font size", "terminal font size", ""},
 	{"ui", "settings-ui-terminal-shell", "settings.ui.terminalShell", "Shell", "terminal shell zsh bash fish powershell pwsh cmd git bash program", ""},
 	{"ui", "settings-ui-large-corners", "settings.ui.largeWindowCorners", "Large window corners (26px)", "window corners radius rounded large 26 窗口 圆角 大圆角", "darwin"},
+	{"ui", "settings-ui-translucent-glass", "settings.ui.translucentGlass", "Translucent glass", "glass vibrancy frosted translucent blur macos 玻璃 毛玻璃 透明 磨砂 半透明", "darwin"},
 	{"ui", "settings-ui-project-recent", "settings.ui.projectRecentLimit", "Recent chats per project", "recent chats per project sidebar limit count 最近 对话 项目 数量", ""},
 	{"ui", "settings-ui-project-thread-sort", "settings.ui.projectThreadSort", "Project chat order", "project chat order sort recent activity manual drag top sidebar 项目 聊天 排序 最近 活动 手动 拖动 置顶 並び替え", ""},
 	{"ui", "settings-ui-show-lead-unread", "settings.ui.showLeadChildrenInUnread", "Show lead child chats in Unread", "lead child sub chats sessions unread list badge notification 子会话 未读 清单 提醒 リード 子セッション 未読", ""},
@@ -303,6 +305,8 @@ var settingsExtra = []struct {
 	{"chat", "settings-chat-alma-card", "settings.chat.sidebarAlmaCard", "Alma card at the top of the sidebar", "alma card sidebar top main conversation hide 侧边栏 卡片 顶部 隐藏 主对话", ""},
 	{"chat", "settings-chat-companion", "settings.chat.companionEnabled", "Companion persona", "companion persona emotion fatigue selfie personality evolution soul plain assistant 拟人 陪伴 情绪 疲劳 自拍 性格 纯助手", ""},
 	{"chat", "settings-chat-acp-max-idle", "settings.chat.acpMaxIdleSessions", "Idle ACP agents kept", "acp agent idle processes cap limit kept warm 空闲 进程 上限 数量", ""},
+	{"chat", "settings-chat-codex-ephemeral-chats", "settings.chat.codexEphemeralChats", "Temporary Codex sessions in chats", "codex acp ephemeral temporary session history record rollout ~/.codex/sessions 临时 会话 记录 聊天 一時 セッション 履歴", ""},
+	{"chat", "settings-chat-codex-ephemeral-scheduled", "settings.chat.codexEphemeralScheduled", "Temporary Codex sessions in scheduled tasks", "codex acp ephemeral temporary session history record rollout ~/.codex/sessions cron heartbeat 临时 会话 记录 定时任务 一時 セッション 履歴 スケジュール", ""},
 	{"chat", "settings-chat-image-offload", "settings.chat.imageOffloadAt", "Images kept in a request", "image images offload screenshots context cache relay limit threshold path 图片 截图 上下文 缓存 卸载 阈值 数量", ""},
 	{"chat", "settings-chat-fallback-models", "settings.chat.fallbackModels.title", "Backup models", "backup model fallback failover priority order switch next limit quota unavailable 备用 模型 优先级 自动切换 顺序 额度 不可用", ""},
 	{"chat", "settings-chat-compact-threshold", "settings.chat.autoCompact.threshold", "Compaction threshold", "compact threshold context", ""},
@@ -382,7 +386,7 @@ func (a *App) settingsIndex() []settingsHit {
 	}
 	for _, k := range kbSConfigs {
 		name, _ := k.name()
-		add(settingsHit{id: "kb:" + k.id, title: name, tab: "keybindings"}, "shortcut keybinding", k.label)
+		add(settingsHit{id: "kb:" + k.id, title: name, tab: "keybindings", anchor: kbSAnchor(k.id)}, "shortcut keybinding", k.label)
 	}
 	// Each scheduled task by its name, so a search for it lands on its card
 	// (beyond T3Code #35715, which finds the page). The list loads with the

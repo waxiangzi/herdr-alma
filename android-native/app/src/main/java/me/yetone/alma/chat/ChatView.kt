@@ -338,6 +338,9 @@ fun ChatView(
                     MenuItem("No project", "tray", checked = current == null) { pick(null) },
             ))
         }
+        ToolModes.of(app, model)?.let { mode ->
+            add(MenuItem("Permission mode", mode.symbol, enabled = app.status.isOnline, subtitle = mode.label, children = ToolModes.rows(app, model, mode)))
+        }
         if (app.settings.shows(Feature.ScheduledSend)) add(MenuItem("Schedule a Send…", "clock", enabled = app.status.isOnline && model.thread != null) { scheduleShown = true })
         val exportChat: (Boolean) -> Unit = { full ->
             Haptics.impact(Haptics.Impact.Light)
@@ -487,8 +490,9 @@ fun ChatView(
     // A messenger's bubbles and her stamps are made from the words; elsewhere
     // the page only follows which rows there are, and the last row reads its
     // own words (postmortem 436).
-    val messages = if (imChat || personalChat) model.messages else model.shape.messages
+    val messages = if (imChat || personalChat) model.shown else model.shape.messages
     val imRows = remember(messages, imChat, botRoom != null) { if (imChat) BotIMChat.rows(messages, room = botRoom != null) else emptyList() }
+    ToolModeRefresh(app, model)
     // The composer's More menu asks for these when it opens. One lambda for
     // the page's life, reading the latest chatMenu: a list or a fresh lambda
     // passed each time the chat redid itself redid the whole composer too
@@ -707,7 +711,7 @@ fun ChatView(
     // Non-destructive safety nudge if a flat list ever settles off the bottom
     // with no visible message rows (never tears down and recreates the list).
     fun rescueBlankRows() {
-        if (!follow || memo.dragging || memo.scrolling || model.messages.isEmpty() || !rowsOffScreen()) return
+        if (!follow || memo.dragging || memo.scrolling || model.shown.isEmpty() || !rowsOffScreen()) return
         Log.view.error("rows not on screen ${short(model.threadId)} messages=${model.messages.size} content=${memo.minY.toInt()}…${memo.maxY.toInt()} viewport=${viewport.toInt()}; nudging")
         scope.launch {
             listState.scrollToItem(memo.bottomIndex)
@@ -721,8 +725,8 @@ fun ChatView(
     // rows above it. A reply still being written keeps the end.
     fun landOnAnswer() {
         if (model.isGenerating) return
-        val lastMsg = model.messages.lastIndex
-        val last = model.messages.getOrNull(lastMsg) ?: return
+        val lastMsg = model.shown.lastIndex
+        val last = model.shown.getOrNull(lastMsg) ?: return
         val lastIdx = memo.itemOf.getOrElse(lastMsg) { lastMsg }
         if (last.role != MessageRole.Assistant || memo.dragging) return
         val startInteraction = memo.interactionGen
@@ -1026,7 +1030,7 @@ fun ChatView(
             // Let the last streamed words land first.
             delay(400)
             if (model.isGenerating) return@LaunchedEffect
-            VoiceOut.turnEnded(model.threadId, model.messages, app.api?.let { MacVoice(it.backend) })
+            VoiceOut.turnEnded(model.threadId, model.shown, app.api?.let { MacVoice(it.backend) })
         }
         DisposableEffect(model) {
             onDispose { VoiceOut.leave(model.threadId) }
@@ -1059,7 +1063,7 @@ fun ChatView(
     }
     LaunchedEffect(model) {
         lightbox.gallery = {
-            model.messages.flatMap { m -> messagePictures(m.parts.filter { it.kind == PartKind.File }) }
+            model.shown.flatMap { m -> messagePictures(m.parts.filter { it.kind == PartKind.File }) }
                 .flatMap { if (ImageCache.isMissing(it.url, app.api)) it.parts else listOf(it.url) }
                 .filter { it.isNotEmpty() }
         }
@@ -1510,6 +1514,8 @@ fun ChatView(
                     }
                     // What this chat waits on, to Allow or Deny (Discord: fan).
                     ComposerApprovals(model.threadId, personalChat, Modifier.padding(start = Theme.Spacing.gutter, end = Theme.Spacing.gutter, bottom = 8.dp))
+                    // And what it asks.
+                    ComposerQuestions(model.threadId, personalChat, topPad, Modifier.weight(1f, fill = false))
                     ComposerView(model, more = composerMore)
                 }
             }
