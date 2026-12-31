@@ -437,12 +437,12 @@ func (a *App) polStrudelBlock(c *ui.Context, b *markdown.CodeBlockView, code str
 				icon := luCopy
 				label := i18n.T("common.copy", "Copy")
 				if mdCopied(c, st) {
-					icon, label = luCheck, i18n.T("codeBlock.copied", "Copied!")
+					icon, label = luCheck, i18n.T("codeBlock.copied", "Copied")
 				}
 				if (ghostIcon{w: 19.5, radius: radiusMd, icon: 13, fg: p.MutedForeground}).build(c, p, icon, label).Clicked() {
 					mdCopy(c, st, code)
 				}
-				if (ghostIcon{w: 19.5, radius: radiusMd, icon: 13, fg: p.MutedForeground}).build(c, p, mdIcExternalLink, i18n.T("liveCoding.openInEditor", "Open in Editor")).Clicked() {
+				if (ghostIcon{w: 19.5, radius: radiusMd, icon: 13, fg: p.MutedForeground}).build(c, p, mdIcExternalLink, i18n.T("liveCoding.openInEditor", "Open in editor")).Clicked() {
 					a.msgOpenLiveCoding(code, false)
 				}
 			})

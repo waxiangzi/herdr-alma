@@ -42,6 +42,7 @@ func init() {
 		"chat.autoCompact.summaryModel":        "",
 		"ui.chatWidth":                         ccwDefault,           // ccw_chatwidth.go: a reading column
 		"ui.replyStyle":                        msgReplyStyleDefault, // msg_classic_prose.go
+		vbGlassPath:                            true,                 // vb_window.go: macOS translucent glass
 		msgStrongPath:                          "",                   // msg_strong_color.go: the theme's ink
 	} {
 		if _, ok := settingsDefaults[k]; !ok {
@@ -55,7 +56,7 @@ func init() {
 // outside the window (models, language) stay as they are.
 var settingsResetPaths = map[string][]string{
 	"general": {
-		"security.autoApproveToolRequests", "security.askOnlyForHighRiskCommands", "general.quickChatHideOnBlur", "general.autoStart",
+		"security.autoApproveToolRequests", cmpPermDefaultPath, "security.askOnlyForHighRiskCommands", "general.quickChatHideOnBlur", "general.autoStart",
 		minimizeToTrayPath, "general.closeToTray", "general.analyticsEnabled", "general.startMinimized",
 		"general.hideDockIcon", "general.dockIconWithWindows", "general.hideTrayIcon", "general.trayIconStyle", "general.quickChatInjectScreenContext",
 		"general.quickChatClickThroughDefault", "general.chatNotifications", "general.herdrNotifications", "general.notificationSound", "general.notificationsStay", "general.systemNotifications", leadMutePath, leadNeedsYouPath,
@@ -65,7 +66,7 @@ var settingsResetPaths = map[string][]string{
 	"ui": {
 		"general.theme", "ui.fontFamily", "ui.codeFontFamily", "ui.fontSize", "ui.density", "ui.sidebarMode", "ui.projectThreadSort", leadUnreadPath,
 		"ui.showLineNumbers", "ui.wordWrap", "ui.showEditDiffPreview",
-		"ui.showMinimap", "ui.useSystemCaret", "ui.sidebarSwitcherTrack", hdsMergePath, leadFoldPath, botDMChatViewPath, "ui.largeWindowCorners", "ui.sidebarWidth", "ui.artifactPanelWidth", "ui.chatWidth", "ui.replyStyle", msgStrongPath,
+		"ui.showMinimap", "ui.useSystemCaret", "ui.sidebarSwitcherTrack", hdsMergePath, leadFoldPath, botDMChatViewPath, "ui.largeWindowCorners", vbGlassPath, "ui.sidebarWidth", "ui.artifactPanelWidth", "ui.chatWidth", "ui.replyStyle", msgStrongPath,
 		"ui.haptics.enabled", "ui.haptics.style", "ui.haptics.strength",
 		"terminal.fontFamily", "terminal.fontSize", "terminal.persistTerminals", "terminal.cursorBlink",
 		"terminal.confirmClose",
@@ -79,6 +80,7 @@ var settingsResetPaths = map[string][]string{
 		"chat.singleDollarTextMath", "chat.infographicEnabled", "chat.companionEnabled", "chat.sidebarAlmaCard", "chat.browserAutoPip", "chat.browserPipAboveApps", "tools.hashlineEdit",
 		"chat.followUpBehavior", "chat.agentFollowUpBehavior", "chat.imageOffloadAt",
 		"chat.maxTurnMinutes", "chat.maxTurnCostUsd", "chat.acpIdleTimeoutMinutes", "chat.acpMaxIdleSessions",
+		"chat.codexEphemeralChats", "chat.codexEphemeralScheduled",
 		"chat.listUnpickedSkills", "chat.autoSelectWaitSeconds",
 	},
 	"whisper": {"whisper.enabled", "whisper.model", "whisper.language", "tts.autoReadReplies", "tts.readNotifications"},
@@ -341,13 +343,6 @@ func sResetButton(c *ui.Context, p *theme.Palette) ui.Element {
 	return b.Children(func() { ui.Icon(c, siKbRotateCcw).Size(11.375, 11.375).TextColor(fg) })
 }
 
-// sBadge is a small muted pill after a row's title ("Custom", a size).
-func sBadge(c *ui.Context, p *theme.Palette, text string, fg, bg ui.Color) {
-	ui.Box(c).Padding(0, sgStep4).Radius(4).Background(bg).Shrink(0).Children(func() {
-		ui.Text(c, text).FontSize(10.5).FontWeight(500).LineHeight(1.5).TextColor(fg).NoWrap()
-	})
-}
-
 // sSegItemKey keys a segment's colour fade.
 type sSegItemKey struct{}
 
@@ -371,12 +366,12 @@ func sSegmentedTips(c *ui.Context, p *theme.Palette, id, value string, opts []se
 	if p.Dark {
 		activeBg = p.Input
 	}
-	row := ui.Row(c.Key("seg-" + id)).Padding(sgStep2).Gap(sgStep2).Radius(radiusMd + 1).Background(track).Shrink(0)
-	pill := mcBeginPill(row, radiusMd-1, activeBg, true)
+	row := ui.Row(c.Key("seg-" + id)).Padding(sgStep2).Gap(sgStep2).Radius(mgPickRadius).Background(track).Shrink(0)
+	pill := mcBeginPill(row, mgPickRadius-sgStep2, activeBg, true)
 	row.Children(func() {
 		for i, o := range opts {
 			on := o.value == value
-			b := ui.ButtonBase(c.Key(o.value)).Height(swControlH-4.875).Padding(0, sgStep10).Radius(radiusMd - 1).Gap(sgStep4).
+			b := ui.ButtonBase(c.Key(o.value)).Height(swControlH-2*sgStep2).Padding(0, sgStep10).Radius(mgPickRadius - sgStep2).Gap(sgStep4).
 				Justify(ui.Center).AlignItems(ui.Center).Label(o.label).Selected(on)
 			if i < len(tips) && tips[i] != "" {
 				b.Tooltip(tips[i])

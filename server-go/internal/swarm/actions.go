@@ -38,7 +38,9 @@ func lowerName(v any) string { return strings.ToLower(jsonx.TrimJS(strOr(v))) }
 func trimHash(s string) string { return strings.TrimPrefix(s, "#") }
 
 var (
-	paneInErr = lazyre.New("--pane ([^" + jsS + "`]+)")
+	// The error names the pane inside a `command`: the closing backtick is
+	// not part of it.
+	paneInErr = lazyre.New(`--pane ([^` + jsS + `\x60]+)`)
 	modelRE   = lazyre.New(`^[A-Za-z0-9_./:@\[\]-]+$`)
 	channelRE = NameRE
 )
@@ -77,10 +79,6 @@ func (s *Service) Add(b *jsonx.Object) (*AddResult, error) {
 	if brief == "" {
 		return nil, fail(400, "no_brief", "a worker needs a brief: --brief \"<everything it needs to know>\"")
 	}
-	wanted := jsonx.TrimJS(str(b.Val("agent")))
-	if wanted != "" && !contains(agents, wanted) {
-		return nil, fail(400, "bad_agent", "--agent is one of "+strings.Join(agents, ", "))
-	}
 	var tasks []string
 	if arr, ok := b.Val("tasks").([]any); ok {
 		for _, t := range arr {
@@ -101,7 +99,6 @@ func (s *Service) Add(b *jsonx.Object) (*AddResult, error) {
 
 	s.mu.Lock()
 	st, adder := s.memberOf(pane)
-	created := false
 	if st == nil {
 		sp := panes[pane]
 		if sp == nil {
@@ -119,20 +116,13 @@ func (s *Service) Add(b *jsonx.Object) (*AddResult, error) {
 		}
 		st = &State{ID: newID(), Title: title, CreatedAt: now, UpdatedAt: now, WorkspaceID: sp.WorkspaceID, Cwd: sp.Cwd, Channels: []Channel{{Name: Main}}, Monitor: &Monitor{}, NextSeq: 1}
 		st.Members.Set(&Member{Name: Coordinator, Role: "coordinator", PaneID: pane, Agent: agent, Channels: []string{Main}, JoinedAt: now})
-		created = true
 		adder = st.Members.Get(Coordinator)
 	}
-	res, started, err := s.addMembers(st, adder, b, name, brief, tasks, n, wanted)
+	res, started, err := s.addMembers(st, adder, b, name, brief, tasks, n)
+	s.mu.Unlock()
 	if err != nil {
-		s.mu.Unlock()
 		return nil, err
 	}
-	if created {
-		s.swarms[st.ID] = st
-		s.order = append(s.order, st.ID)
-	}
-	s.save(st)
-	s.mu.Unlock()
 
 	out := make([]startOutcome, len(started))
 	var wg sync.WaitGroup
@@ -186,9 +176,10 @@ type startJob struct {
 	briefSeq  int
 }
 
-// addMembers checks the request and writes the brief and the members; the
-// lock is held.
-func (s *Service) addMembers(st *State, adder *Member, b *jsonx.Object, name, brief string, tasks []string, n int, wanted string) (*AddResult, []startJob, error) {
+// addMembers checks the request and writes the brief and the members; a new
+// swarm is kept only from there on, so a refused first `add` leaves no board
+// behind (X: @ycyc0421). The lock is held.
+func (s *Service) addMembers(st *State, adder *Member, b *jsonx.Object, name, brief string, tasks []string, n int) (*AddResult, []startJob, error) {
 	names := []string{name}
 	if n > 0 {
 		names = make([]string, n)
@@ -211,6 +202,10 @@ func (s *Service) addMembers(st *State, adder *Member, b *jsonx.Object, name, br
 		if x.Name == name || x.Group == name {
 			return nil, nil, fail(409, "name_taken", "there is already a @"+name)
 		}
+	}
+	wanted := jsonx.TrimJS(str(b.Val("agent")))
+	if wanted != "" && !contains(agents, wanted) {
+		return nil, nil, fail(400, "bad_agent", "--agent is one of "+strings.Join(agents, ", "))
 	}
 	// Unset: the user's coding agent (Settings), which startHerdrTask picks.
 	agent := wanted
@@ -268,6 +263,12 @@ func (s *Service) addMembers(st *State, adder *Member, b *jsonx.Object, name, br
 	if len(channels) > 1 {
 		home = channels[1]
 	}
+	if s.swarms[st.ID] == nil {
+		s.swarms[st.ID] = st
+		s.order = append(s.order, st.ID)
+		s.posts[st.ID] = []*Post{}
+		s.save(st)
+	}
 	now := isoOf(s.now())
 	l := s.liveOf(st.ID)
 
@@ -293,6 +294,7 @@ func (s *Service) addMembers(st *State, adder *Member, b *jsonx.Object, name, br
 	}
 	// The brief post was written before they existed: it names them now.
 	bp.To = Recipients(st, adder.Name, ParseMentions(bp.Text))
+	s.save(st)
 	return &AddResult{Swarm: st.ID, Added: []Added{}, Errors: []string{}}, jobs, nil
 }
 

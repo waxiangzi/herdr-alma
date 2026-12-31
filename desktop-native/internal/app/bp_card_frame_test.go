@@ -433,7 +433,7 @@ func TestCardI18nParityAllEightLocales(t *testing.T) {
 	}
 
 	enCards, enSP := readLocale("en")
-	if len(enCards) < 30 || len(enSP) < 15 {
+	if len(enCards) < 30 || len(enSP) < 13 {
 		t.Fatalf("expected full en cards (%d) and sharedPages (%d) keys", len(enCards), len(enSP))
 	}
 
@@ -499,7 +499,7 @@ func TestCardSettingsDataSharedPagesRender(t *testing.T) {
 		CurrentHash:   "hash_new",
 		Visibility:    "passcode",
 		ViewCount:     12,
-		ExpiresAt:     "2027-01-15T00:00:00Z",
+		ExpiresAt:     "2027-01-15T12:00:00Z",
 	})
 	sh.frames(3)
 
@@ -507,19 +507,28 @@ func TestCardSettingsDataSharedPagesRender(t *testing.T) {
 		t.Errorf("expected Data settings page to draw anchor %q", dataSharedPagesAnchor)
 	}
 	for _, want := range []string{
-		"Shared Web Pages",
+		"Shared web pages",
 		"Quarterly Metrics",
-		"Locked",
 		"Update available",
-		"12 views",
-		"Share Server",
-		"Configured",
-		"Clear Token",
-		"Reset to Default",
+		"12 views · Expires 2027-01-15 · Passcode",
+		"Share server",
 	} {
 		if !sh.tt.HasText(want) {
-			t.Errorf("Data Shared Web Pages missing %q\ntexts: %q", want, sh.tt.Texts())
+			t.Errorf("shared pages: no %q\ntexts: %q", want, sh.tt.Texts())
 		}
+	}
+	if sh.tt.HasText("API token") {
+		t.Error("the share server's rows show before anybody opens them")
+	}
+	sh.click(t, "Share server")
+	sh.frames(6)
+	for _, want := range []string{"Address", "API token", "Remove token"} {
+		if len(sh.tt.FindAll(want)) == 0 {
+			t.Errorf("share server: no %q\ntexts: %q", want, sh.tt.Texts())
+		}
+	}
+	if n := len(sh.tt.FindAll("Reset to default")); n == 0 {
+		t.Error("an address of one's own has no reset")
 	}
 }
 

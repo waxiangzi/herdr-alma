@@ -102,7 +102,7 @@ func w1WrapLabel() string {
 	if runtime.GOOS == "darwin" {
 		k = "⌥Z"
 	}
-	return i18n.T("settings.ui.wordWrap", "Word Wrap") + " (" + k + ")"
+	return i18n.T("settings.ui.wordWrap", "Word wrap") + " (" + k + ")"
 }
 
 // w1ShowReveal is FilePreview's `revealTarget && !isEditing &&

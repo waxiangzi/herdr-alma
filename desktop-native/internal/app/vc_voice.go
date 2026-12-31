@@ -347,7 +347,7 @@ func (a *App) vcCapsule(c *ui.Context, p *theme.Palette, m *api.Message, v api.V
 		case "playing":
 			name = i18n.T("chat.voice.pause", "Pause")
 		case "loading":
-			name = i18n.T("common.loading", "Loading...")
+			name = i18n.T("common.loading", "Loading…")
 		}
 		btn := ui.ButtonBase(c).Size(vcButton, vcButton).Radius(vcButton / 2).Background(btnBg).
 			Justify(ui.Center).AlignItems(ui.Center).Shrink(0).Label(name).Disabled(!canPlay)

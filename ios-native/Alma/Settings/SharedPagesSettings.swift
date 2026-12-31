@@ -1,6 +1,5 @@
-// Settings → Shared Web Pages: manage interactive cards published to
-// share.alma.now (or a self-hosted share-server) and configure the share
-// server URL and optional API token for the active computer.
+// Settings → Shared web pages: the cards published from the active computer,
+// each opening its share sheet, and the server they go to under a fold.
 
 import SwiftUI
 import UIKit
@@ -26,16 +25,14 @@ struct SharedPagesSettings: View {
     @AppEnvironment private var app
     @State private var loading = false
     @State private var listError: String?
-    @State private var copiedSlug: String?
     @State private var activityURL: URL?
     @State private var managing: CardShareInfo?
     @State private var stopping: CardShareInfo?
 
     @State private var serverURLInput = ""
     @State private var tokenInput = ""
-    @State private var clearTokenRequested = false
     @State private var savingConfig = false
-    @State private var configNotice: String?
+    @State private var showsServer = false
     @State private var localConfigError: String?
     @State private var configSynced = false
 
@@ -47,151 +44,73 @@ struct SharedPagesSettings: View {
         let items = store.sortedShares(for: computer)
         let config = store.config(for: computer)
         let configError = localConfigError ?? store.configError(for: computer)
-        let hasToken = (config?.hasToken == true) && !clearTokenRequested
 
         List {
-            if let listError {
-                Section {
-                    Text(listError)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.Text.destructive)
-                }
-            }
-
             Section {
                 if loading && items.isEmpty && !store.isLoaded(computer: computer) {
-                    ProgressView()
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
+                    ProgressView().frame(maxWidth: .infinity)
                 } else if items.isEmpty {
-                    VStack(alignment: .leading, spacing: SettingsGrid.subtitleGapY) {
-                        Text("No shared web pages yet")
-                            .font(.body)
-                            .foregroundStyle(Theme.Text.secondary)
-                        Text("Share an interactive card from a chat to publish it as a web link.")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.Text.tertiary)
+                    if listError == nil {
+                        VStack(alignment: .leading, spacing: SettingsGrid.subtitleGapY) {
+                            Text("No shared web pages yet")
+                            Text("Share an interactive card from a chat to publish it as a web link.")
+                                .font(.footnote)
+                                .foregroundStyle(Theme.Text.secondary)
+                        }
                     }
-                    .padding(.vertical, 4)
                 } else {
                     ForEach(items) { share in
                         shareRow(share)
                             .swipeActions(edge: .trailing) {
-                                Button("Stop Sharing", role: .destructive) {
-                                    stopping = share
-                                }
-                                .tint(Theme.Swipe.destructive)
+                                Button("Stop sharing", role: .destructive) { stopping = share }
+                                    .tint(Theme.Swipe.destructive)
                             }
+                            .contextMenu { shareMenu(share) }
                     }
                 }
-            } header: {
-                Text("Shared Pages")
+                if let listError {
+                    Text(listError).foregroundStyle(Theme.Text.destructive)
+                }
             }
 
             Section {
-                VStack(alignment: .leading, spacing: SettingsGrid.subtitleGapY) {
-                    Text("Server URL")
-                        .font(.caption)
-                        .foregroundStyle(Theme.Text.secondary)
+                FoldRow("Share server", isExpanded: $showsServer) {
                     TextField(config?.defaultShareServerUrl ?? CardShareConfig.defaultURL, text: $serverURLInput)
                         .keyboardType(.URL)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .submitLabel(.done)
                         .onSubmit { saveServerConfig() }
+                        .accessibilityLabel("Server URL")
                         .accessibilityIdentifier("sharedPages.serverUrl")
-                }
-
-                VStack(alignment: .leading, spacing: SettingsGrid.subtitleGapY) {
-                    HStack(spacing: SettingsGrid.inlineGapX) {
-                        Text("API Token")
-                            .font(.caption)
-                            .foregroundStyle(Theme.Text.secondary)
-                        if hasToken {
-                            Text("Configured")
-                                .font(.caption2.weight(.medium))
-                                .foregroundStyle(Theme.Status.done)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 1)
-                                .background(Theme.Status.done.opacity(0.14), in: Capsule())
-                        } else if clearTokenRequested {
-                            Text("Token will be cleared on Save")
-                                .font(.caption2)
-                                .foregroundStyle(Theme.Status.waiting)
-                        }
+                    SecureField(config?.hasToken == true ? "••••••••" : String(localized: "API token (optional)"), text: $tokenInput)
+                        .textContentType(.password)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .submitLabel(.done)
+                        .onSubmit { saveServerConfig() }
+                        .accessibilityLabel("API token")
+                        .accessibilityIdentifier("sharedPages.apiToken")
+                    if hasConfigChanges(config) {
+                        Button("Save") { saveServerConfig() }
+                            .disabled(savingConfig)
+                            .accessibilityIdentifier("sharedPages.saveConfig")
+                    } else if config?.shareServerUrl.isEmpty == false || config?.hasToken == true {
+                        Button("Reset to default", role: .destructive) { resetServerConfig() }
+                            .disabled(savingConfig)
+                            .accessibilityIdentifier("sharedPages.resetConfig")
                     }
-                    SecureField(
-                        hasToken ? String(localized: "Configured") : String(localized: "API Token (optional)"),
-                        text: $tokenInput
-                    )
-                    .textContentType(.password)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .submitLabel(.done)
-                    .onSubmit { saveServerConfig() }
-                    .onChange(of: tokenInput) {
-                        if !tokenInput.isEmpty { clearTokenRequested = false }
-                    }
-                    .accessibilityIdentifier("sharedPages.apiToken")
-                }
-
-                if hasToken {
-                    Button(role: .destructive) {
-                        Haptics.selection()
-                        tokenInput = ""
-                        clearTokenRequested = true
-                        configNotice = nil
-                        localConfigError = nil
-                    } label: {
-                        Label("Clear Token", systemImage: "xmark.circle")
-                    }
-                    .disabled(savingConfig)
-                    .accessibilityIdentifier("sharedPages.clearToken")
-                }
-
-                Button {
-                    saveServerConfig()
-                } label: {
-                    HStack {
-                        Text("Save")
-                        Spacer()
-                        if savingConfig { ProgressView().controlSize(.small) }
+                    if let configError {
+                        Text(configError).foregroundStyle(Theme.Text.destructive)
                     }
                 }
-                .disabled(savingConfig || !hasConfigChanges(config))
-                .accessibilityIdentifier("sharedPages.saveConfig")
-
-                if canResetConfig(config) {
-                    Button(role: .destructive) {
-                        resetServerConfig()
-                    } label: {
-                        Text("Reset to Default")
-                    }
-                    .disabled(savingConfig)
-                    .accessibilityIdentifier("sharedPages.resetConfig")
-                }
-
-                if let configNotice {
-                    Text(configNotice)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.Status.done)
-                }
-                if let configError {
-                    Text(configError)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.Text.destructive)
-                }
-            } header: {
-                Text("Share Server")
-            } footer: {
-                Text("Default is https://share.alma.now. Leave blank to use the default server, or enter your self-hosted share server URL.")
             }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(Theme.Surface.grouped)
         .listRowBackground(Theme.Surface.cell)
-        .navigationTitle("Shared Web Pages")
+        .navigationTitle("Shared web pages")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -201,7 +120,7 @@ struct SharedPagesSettings: View {
                     if store.isRefreshing(computer: computer) {
                         ProgressView().controlSize(.small)
                     } else {
-                        Image(systemName: "arrow.clockwise")
+                        Label("Refresh", systemImage: "arrow.clockwise")
                     }
                 }
                 .disabled(store.isRefreshing(computer: computer) || backend == nil)
@@ -242,7 +161,7 @@ struct SharedPagesSettings: View {
             titleVisibility: .visible,
             presenting: stopping
         ) { share in
-            Button("Stop Sharing", role: .destructive) {
+            Button("Stop sharing", role: .destructive) {
                 guard let b = backend else { return }
                 Task {
                     let ok = await CardShareStore.shared.unshare(
@@ -261,170 +180,58 @@ struct SharedPagesSettings: View {
 
     private func displayTitle(_ share: CardShareInfo) -> String {
         let t = share.title.trimmingCharacters(in: .whitespacesAndNewlines)
-        return t.isEmpty ? String(localized: "Interactive Card") : t
+        return t.isEmpty ? String(localized: "Interactive card") : t
     }
 
-    @ViewBuilder
+    /// The page's name over one quiet line; the sheet it opens has the rest.
     private func shareRow(_ share: CardShareInfo) -> some View {
         let store = CardShareStore.shared
-        let isBusy = store.isBusy(share.sourceKey, computer: computer)
-        let rowError = store.error(for: share.sourceKey, computer: computer)
-        let url = URL(string: share.shareUrl)
-
-        VStack(alignment: .leading, spacing: SettingsGrid.stackGapY) {
-            Button {
-                Haptics.selection()
-                managing = share
-            } label: {
+        return Button {
+            Haptics.selection()
+            managing = share
+        } label: {
+            HStack(spacing: SettingsGrid.inlineGapX) {
                 VStack(alignment: .leading, spacing: SettingsGrid.subtitleGapY) {
-                    HStack(spacing: 6) {
-                        Text(displayTitle(share))
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(Theme.Text.primary)
-                            .lineLimit(1)
-
-                        if share.isPasscodeProtected {
-                            HStack(spacing: 3) {
-                                Image(systemName: "lock.fill")
-                                    .font(.caption2)
-                                Text("Passcode")
-                                    .font(.caption2.weight(.medium))
-                            }
-                            .foregroundStyle(Theme.Status.waiting)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.Status.waiting.opacity(0.14), in: Capsule())
-                            .fixedSize(horizontal: true, vertical: false)
-                        }
-
-                        if share.hasUpdate() {
-                            HStack(spacing: 3) {
-                                Circle().fill(Theme.Status.waiting).frame(width: 5, height: 5)
-                                Text("Update")
-                                    .font(.caption2.weight(.medium))
-                            }
-                            .foregroundStyle(Theme.Status.waiting)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.Status.waiting.opacity(0.14), in: Capsule())
-                            .fixedSize(horizontal: true, vertical: false)
-                        }
-
-                        Spacer(minLength: 0)
-
-                        Image(systemName: "chevron.right")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.Text.tertiary)
-                    }
-
-                    Text(share.shareUrl)
-                        .font(.caption.monospaced())
-                        .foregroundStyle(Theme.Text.secondary)
+                    Text(displayTitle(share))
+                        .foregroundStyle(Theme.Text.primary)
                         .lineLimit(1)
-                        .truncationMode(.middle)
-
-                    HStack(spacing: 10) {
-                        HStack(spacing: 4) {
-                            Image(systemName: "eye")
-                                .font(.caption)
-                            Text(CardShareFormat.views(share.viewCount))
-                                .font(.caption)
-                        }
-                        HStack(spacing: 4) {
-                            Image(systemName: "clock")
-                                .font(.caption)
-                            Text(CardShareFormat.expiry(share.expiresAt))
-                                .font(.caption)
-                        }
-                    }
-                    .foregroundStyle(Theme.Text.secondary)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            if let rowError {
-                Text(rowError)
-                    .font(.caption)
-                    .foregroundStyle(Theme.Text.destructive)
-            }
-
-            HStack(spacing: 14) {
-                Button {
-                    UIPasteboard.general.string = share.shareUrl
-                    Haptics.notify(.success)
-                    copiedSlug = share.slug
-                    Task {
-                        try? await Task.sleep(for: .seconds(2))
-                        if copiedSlug == share.slug { copiedSlug = nil }
-                    }
-                } label: {
-                    Label(
-                        copiedSlug == share.slug ? "Copied" : "Copy",
-                        systemImage: copiedSlug == share.slug ? "checkmark" : "doc.on.doc"
-                    )
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Theme.accent)
-                }
-                .buttonStyle(.borderless)
-
-                if let url {
-                    Button {
-                        Haptics.selection()
-                        activityURL = url
-                    } label: {
-                        Label("Share", systemImage: "square.and.arrow.up")
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(Theme.accent)
-                    }
-                    .buttonStyle(.borderless)
-
-                    Button {
-                        Haptics.selection()
-                        UIApplication.shared.open(url)
-                    } label: {
-                        Label("Open", systemImage: "safari")
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(Theme.accent)
-                    }
-                    .buttonStyle(.borderless)
-                }
-
-                Spacer(minLength: 0)
-
-                Button(role: .destructive) {
-                    Haptics.selection()
-                    stopping = share
-                } label: {
-                    if isBusy {
-                        ProgressView().controlSize(.mini)
-                    } else {
-                        Label("Stop Sharing", systemImage: "trash")
-                            .labelStyle(.iconOnly)
-                            .font(.caption.weight(.medium))
+                    Text(CardShareFormat.about(share))
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Text.secondary)
+                    if let error = store.error(for: share.sourceKey, computer: computer) {
+                        Text(error)
+                            .font(.footnote)
                             .foregroundStyle(Theme.Text.destructive)
                     }
                 }
-                .buttonStyle(.borderless)
-                .disabled(isBusy)
-                .accessibilityLabel(Text("Stop Sharing"))
+                Spacer(minLength: 0)
+                if store.isBusy(share.sourceKey, computer: computer) {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
             }
-            .padding(.top, 2)
+            .contentShape(Rectangle())
         }
-        .padding(.vertical, 4)
+    }
+
+    @ViewBuilder
+    private func shareMenu(_ share: CardShareInfo) -> some View {
+        Button {
+            UIPasteboard.general.string = share.shareUrl
+            Haptics.notify(.success)
+        } label: { Label("Copy Link", systemImage: "doc.on.doc") }
+        if let url = URL(string: share.shareUrl) {
+            Button { activityURL = url } label: { Label("Share", systemImage: "square.and.arrow.up") }
+            Button { UIApplication.shared.open(url) } label: { Label("Open", systemImage: "safari") }
+        }
+        Button(role: .destructive) { stopping = share } label: { Label("Stop sharing", systemImage: "trash") }
     }
 
     private func hasConfigChanges(_ config: CardShareConfig?) -> Bool {
-        let currentURL = config?.shareServerUrl ?? ""
-        let trimmedInput = serverURLInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmedInput != currentURL || !tokenInput.isEmpty || clearTokenRequested
-    }
-
-    private func canResetConfig(_ config: CardShareConfig?) -> Bool {
-        let hasSavedCustomURL = !(config?.shareServerUrl.isEmpty ?? true)
-        let hasInputURL = !serverURLInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let hasSavedToken = config?.hasToken == true
-        return hasSavedCustomURL || hasInputURL || hasSavedToken || !tokenInput.isEmpty
+        serverURLInput.trimmingCharacters(in: .whitespacesAndNewlines) != (config?.shareServerUrl ?? "") || !tokenInput.isEmpty
     }
 
     private func reload() async {
@@ -441,7 +248,6 @@ struct SharedPagesSettings: View {
         if let cfg = await loadedConfig, !configSynced {
             serverURLInput = cfg.shareServerUrl
             tokenInput = ""
-            clearTokenRequested = false
             configSynced = true
         }
     }
@@ -453,15 +259,12 @@ struct SharedPagesSettings: View {
         }
         guard let normalized = ShareServerURLValidator.normalize(serverURLInput) else {
             localConfigError = String(localized: "Enter a valid http:// or https:// URL.")
-            configNotice = nil
             Haptics.notify(.error)
             return
         }
         localConfigError = nil
-        configNotice = nil
         savingConfig = true
         let token = tokenInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        let clear = clearTokenRequested
 
         Task {
             defer { savingConfig = false }
@@ -470,13 +273,11 @@ struct SharedPagesSettings: View {
                 computer: computer,
                 shareServerUrl: normalized,
                 shareToken: token.isEmpty ? nil : token,
-                clearToken: clear
+                clearToken: false
             ) {
                 serverURLInput = updated.shareServerUrl
                 tokenInput = ""
-                clearTokenRequested = false
                 configSynced = true
-                configNotice = String(localized: "Saved")
                 Haptics.notify(.success)
             } else {
                 Haptics.notify(.error)
@@ -490,7 +291,6 @@ struct SharedPagesSettings: View {
             return
         }
         localConfigError = nil
-        configNotice = nil
         savingConfig = true
         let hadToken = CardShareStore.shared.config(for: computer)?.hasToken == true
 
@@ -505,9 +305,7 @@ struct SharedPagesSettings: View {
             ) {
                 serverURLInput = updated.shareServerUrl
                 tokenInput = ""
-                clearTokenRequested = false
                 configSynced = true
-                configNotice = String(localized: "Saved")
                 Haptics.notify(.success)
             } else {
                 Haptics.notify(.error)

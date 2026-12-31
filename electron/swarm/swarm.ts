@@ -88,7 +88,7 @@ export interface SwarmServiceOptions {
     now?: () => number;
 }
 
-const AGENTS = ['claude', 'codex', 'pi'];
+const AGENTS = ['claude', 'codex', 'pi', 'codebuddy'];
 const TICK_MS = 5_000;
 /** A stop held this long ends a turn: chats flip through states as they answer. */
 const SETTLE_MS = 4_000;
@@ -549,7 +549,6 @@ export class SwarmService {
 
         const snapPane = this.panes()?.get(pane);
         let found = this.memberOf(pane);
-        let created = false;
         if (!found) {
             if (!snapPane) throw new SwarmError(404, 'no_chat', `herdr has no chat ${pane}`);
             const now = new Date(this.now()).toISOString();
@@ -575,7 +574,6 @@ export class SwarmService {
                 monitor: { alerts: 0 },
                 nextSeq: 1,
             };
-            created = true;
             found = { s, m: s.members[COORDINATOR] };
         }
         const { s, m: adder } = found;
@@ -603,12 +601,14 @@ export class SwarmService {
         const asked = Array.isArray(body.channels) ? body.channels.map(c => String(c).replace(/^#/, '').toLowerCase()).filter(Boolean) : [];
         for (const c of asked)
             if (c !== MAIN && !s.channels.some(x => x.name === c && !x.archived)) throw new SwarmError(404, 'no_channel', `no channel #${c}; create it first`);
-        if (created) {
-            this.swarms.set(s.id, s);
-            this.posts.set(s.id, []);
-        }
         const channels = [MAIN, ...(asked.length ? asked : liveChannels(s, adder.channels)).filter(c => c !== MAIN)];
         const home = channels.find(c => c !== MAIN);
+        // Kept only once the request stands: a refused first `add` leaves no board behind.
+        if (!this.swarms.has(s.id)) {
+            this.swarms.set(s.id, s);
+            this.posts.set(s.id, []);
+            this.save(s);
+        }
         const now = new Date(this.now()).toISOString();
         const l = this.liveOf(s.id);
 
