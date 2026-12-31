@@ -275,6 +275,15 @@
             "unsupported": "{{model}} has no Fast mode"
         },
         "branchFailed": "Couldn't create the branch",
+        "postBack": {
+            "send": "Send to “{{title}}”",
+            "sendPlain": "Send to its conversation",
+            "sent": "Sent to “{{title}}”",
+            "sentPlain": "Sent to its conversation",
+            "busy": "The conversation is busy, try again in a moment",
+            "gone": "The conversation was deleted",
+            "failed": "Couldn’t send the reply"
+        },
         "forkCommand": {
             "description": "Fork this chat into a new one from its latest message"
         },
@@ -356,7 +365,7 @@
         "askAnything": "Ask anything — @ for files, / for commands",
         "expandComposer": "Expand the message box",
         "collapseComposer": "Collapse the message box",
-        "moreOptions": "More options",
+        "addMenu": "Add files and more",
         "scheduledSend": {
             "menu": "Schedule a send…",
             "title": "Schedule a send",
@@ -631,6 +640,9 @@
             "submitDenyReason": "Submit Deny Reason",
             "alwaysAllowChat": "Allow in This Chat",
             "revoked": "This chat asks before using tools again",
+            "askDetail": "Tools ask before they run",
+            "autoDetail": "Only dangerous commands ask",
+            "bypassDetail": "Nothing asks in this chat",
             "reasonRule": "Commands like this can delete or overwrite files, change the repository, or install software.",
             "reasonUnchecked": "Alma couldn't check this command (no tool model, or the check failed), so it asks first.",
             "riskLow": "Low risk",
@@ -968,6 +980,14 @@
         "voice": {
             "pause": "Pause",
             "play": "Play"
+        },
+        "skillsCommandsAndPrompts": "Skills, Commands & Prompts",
+        "skillsAndCommands": "Skills & Commands",
+        "skillsAndPrompts": "Skills & Prompts",
+        "slash": {
+            "allSkills": "All skills",
+            "allCommands": "All commands",
+            "allPrompts": "All prompts"
         }
     },
     "reasoning": {
@@ -1148,6 +1168,7 @@
         },
         "generalGroups": {
             "models": "Models",
+            "permissions": "Tool permissions",
             "behavior": "Behavior",
             "system": "System"
         },
@@ -1261,7 +1282,10 @@
             "joinDiscord": "Join Discord",
             "help": "Help",
             "checkNow": "Check now",
-            "feedbackTitle": "Feedback"
+            "feedbackTitle": "Feedback",
+            "mobileApp": "Mobile app",
+            "openTestFlight": "Open TestFlight",
+            "downloadAPK": "Download APK"
         },
         "memory": {
             "title": "Memory",
@@ -1512,6 +1536,7 @@
             "openLogFolder": "Open log folder",
             "permissionRequest": {
                 "autoApprove": "Auto-approve all tool requests",
+                "defaultMode": "Default permission mode",
                 "highRiskOnly": "Ask only for high-risk commands"
             },
             "analytics": {
@@ -1577,6 +1602,8 @@
             "acpProviderDesc": "Use a configured ACP provider such as Codex CLI or Gemini CLI.",
             "manageProviders": "Manage providers",
             "editor": "Open workspaces in",
+            "editorChoose": "Choose app…",
+            "editorNotApp": "{{name}} isn't an app that can be opened",
             "noAcpProviders": "No ACP providers configured yet."
         },
         "agents": {
@@ -1757,6 +1784,9 @@
             "acpIdleTimeoutMinutes": "ACP agent idle timeout",
             "acpIdleTimeoutDesc": "Your next message resumes its session when the agent supports it",
             "acpMaxIdleSessions": "Idle ACP agents kept",
+            "codexEphemeralChats": "Temporary Codex sessions in chats",
+            "codexEphemeralDesc": "Codex (ACP) saves nothing in ~/.codex/sessions; the chat stays in Alma. Needs codex-acp 2.17 or later",
+            "codexEphemeralScheduled": "Temporary Codex sessions in scheduled tasks",
             "imageOffloadAt": "Images kept in a request",
             "imageOffloadDesc": "When a chat's request carries this many images, the oldest half are sent as file paths. 0 = never",
             "showTokenUsage": "Show token usage",
@@ -1948,7 +1978,11 @@
             "addLabel": "Add label",
             "noLabels": "No labels created yet",
             "deleteLabelTitle": "Delete label",
-            "deleteLabelDesc": "Are you sure you want to delete this label? Threads using this label will no longer be tagged with it."
+            "deleteLabelDesc": "Are you sure you want to delete this label? Threads using this label will no longer be tagged with it.",
+            "sidebarSmart": "Smart",
+            "sidebarSmartDesc": "AI-grouped by topic",
+            "translucentGlass": "Translucent glass",
+            "translucentGlassDesc": "Let the desktop show softly behind the sidebar and dark panels"
         },
         "network": {
             "title": "Network",
@@ -2029,6 +2063,14 @@
         },
         "mobileRelay": {
             "title": "Remote access",
+            "signIn": {
+                "away": "Your phone can't reach this computer when you're out.",
+                "soon": "After that your phone can't reach this computer when you're out.",
+                "key": "The relay refused its key",
+                "expiring": "Remote access sign-in ends {{date}}",
+                "expired": "Remote access sign-in expired",
+                "refused": "The relay refused this computer's sign-in"
+            },
             "description": "Connects through a relay, so there are no ports to open.",
             "relayConnection": "Relay connection",
             "deviceName": "Device name",
@@ -2406,6 +2448,10 @@
                 "label": "Next turn",
                 "description": "Scroll the open thread to the next prompt, or past the last to the end"
             },
+            "retryTurn": {
+                "label": "Retry interrupted turn",
+                "description": "Run a turn that was cut off again, going on from the steps it finished"
+            },
             "regenerateTitle": {
                 "label": "Regenerate title",
                 "description": "Name the open thread again from its conversation as it stands now"
@@ -2587,7 +2633,9 @@
             "createTheme": "Create theme",
             "createWithAI": "Create with AI",
             "createWithAIPrompt": "Use the theme-creator skill to guide me step by step through creating a custom Alma theme.",
-            "win98Trail": "Window drag trail"
+            "win98Trail": "Window drag trail",
+            "qq2006Sounds": "QQ 2006 sound effects",
+            "qq2006Audition": "Classic chime"
         },
         "themeEditor": {
             "createTitle": "Create theme",
@@ -2691,7 +2739,11 @@
             "emptyHint": "Ask the agent to do something on a schedule, such as \"every morning at 9, summarize my inbox\".",
             "deleteTitle": "Delete this scheduled task?",
             "deleteDesc": "It won't run again. Chats it already wrote stay.",
-            "postToThread": "Post the result in the chat",
+            "chat": "Chat",
+            "chatNew": "New chat for each run",
+            "chatOwn": "One chat for all runs",
+            "chatPick": "Choose a chat…",
+            "chatCurrent": "Current chat",
             "move": "Move to another chat",
             "moveEmpty": "No chats",
             "moveSearch": "Search chats",
@@ -4024,10 +4076,19 @@
         "quota": {
             "title": "Quota left",
             "pin": "Show in the sidebar",
-            "unpin": "Take out of the sidebar"
+            "unpin": "Take out of the sidebar",
+            "off": "Turn off",
+            "offDone": "Quota left is off",
+            "offHint": "Nothing is read any more. Turn it on again in Settings → General → Features to show.",
+            "windowLeft": "{{pct}} of window left",
+            "machine": "Machine",
+            "cpu": "CPU",
+            "memory": "Memory",
+            "disk": "Disk"
         },
         "background": {
             "shelf": "Background",
+            "running": "{{count}} running",
             "title": "Background sessions",
             "hint": "Favorite to keep on the main list",
             "banner": "Background session",
@@ -4204,6 +4265,36 @@
             "archiveGroup": "Archive group",
             "ungroupAll": "Ungroup all",
             "menu": "Group options"
+        },
+        "smart": {
+            "title": "Smart categories",
+            "reclassify": "Reclassify",
+            "reclassifyTip": "Re-group all sessions using the Tool Model",
+            "classifying": "Classifying…",
+            "uncategorized": "Uncategorized",
+            "noToolModel": "Configure a Tool Model in Settings to enable smart classification.",
+            "openSettings": "Open Settings",
+            "failed": "Smart classification failed.",
+            "categoryMenu": "Category options",
+            "renameCategory": "Rename category…",
+            "renameCategoryTitle": "Rename category",
+            "namePlaceholder": "Category name",
+            "emptyName": "Enter a category name",
+            "deleteCategory": "Delete category",
+            "moveToCategory": "Smart category",
+            "moveToUncategorized": "Move to Uncategorized"
+        },
+        "undo": {
+            "inline": "{{label}}, {{key}} to undo",
+            "done": "Done",
+            "archived": "Archived",
+            "archivedCount": "Archived {{count}}"
+        },
+        "done": {
+            "archiveAll": "Archive all",
+            "archiveAllTitle": "Archive the {{count}} done chats?",
+            "archiveAllTitleOne": "Archive the done chat?",
+            "archiveAllDesc": "They stay available in Archived."
         }
     },
     "windowControls": {
@@ -6471,6 +6562,11 @@
             "groupByWorkspace": "Group by workspace",
             "groupByStatus": "Group by status",
             "wsStyle": "Workspace style",
+            "filter": "Filter",
+            "unreadOnly": "Unread only",
+            "groupAndSort": "Group and sort",
+            "manageWorkspace": "Manage {{name}}",
+            "wsStyleFilter": "Filter icon",
             "wsStyleChips": "Chips",
             "wsStyleCards": "Cards",
             "wsStyleDeck": "Deck",
@@ -6493,7 +6589,9 @@
             "later": "Later",
             "queuePill": "{{blocked}} waiting on you, {{done}} finished",
             "mutedMark": "Muted",
-            "asleep": "Asleep"
+            "asleep": "Asleep",
+            "grouping": "Grouping",
+            "groupBySmart": "Smart categories"
         },
         "scrub": {
             "label": "Jump by time and project",
@@ -6511,6 +6609,8 @@
             "hintWorkspace": "workspace",
             "moreAgents": "Install more agents…",
             "defaultTip": "New {{agent}} chat (right-click for menu)",
+            "defaultTipIn": "New {{agent}} chat in {{name}} (right-click for menu)",
+            "in": "New in {{name}}",
             "defaultBadge": "Default"
         },
         "sort": {
@@ -7209,13 +7309,20 @@
             "section": "Done",
             "back": "Back in the list",
             "busy": "This chat isn't finished yet",
-            "changeFailed": "Couldn't update Done: {{error}}"
+            "changeFailed": "Couldn't update Done: {{error}}",
+            "archiveAllDesc": "They stay available in Past chats."
         },
         "widget": {
             "thisComputer": "this computer",
             "missing": "{{name}} is no longer on {{computer}}",
             "tooBig": "{{name}} is over 1 MB, too big to show here",
             "failed": "Couldn't get {{name}} from {{computer}}"
+        },
+        "smart": {
+            "classifyFailed": "Couldn't classify sessions: {{error}}",
+            "assignFailed": "Couldn't move chat to category: {{error}}",
+            "renameFailed": "Couldn't rename category: {{error}}",
+            "removeFailed": "Couldn't delete category: {{error}}"
         }
     },
     "themePicker": {
@@ -7298,7 +7405,10 @@
         "paneLeft": "Left",
         "paneRight": "Right",
         "paneTop": "Top",
-        "paneBottom": "Bottom"
+        "paneBottom": "Bottom",
+        "goneNote": "This file isn't there anymore. Below is what this chat wrote.",
+        "unreachNote": "This file can't be read right now. Below is what this chat wrote.",
+        "allChanges": "Show all {{count}} changes"
     },
     "board": {
         "title": "Boards",
@@ -7354,6 +7464,7 @@
         "parallelMore": "More",
         "follow": "Personal agent follows",
         "archiveDone": "Archive a card's chat once it's done",
+        "worktrees": "A Git worktree for each card",
         "storeInProject": "Store in project",
         "syncIssues": "Sync issues",
         "issueLabel": "Only with label",
@@ -7403,6 +7514,122 @@
             "openFailed": "Couldn't open {{name}}",
             "prev": "Previous",
             "next": "Next"
+        },
+        "worktreeBase": "Worktree base ref (optional)",
+        "view": {
+            "board": "Board",
+            "runs": "Runs"
+        },
+        "overview": {
+            "short": "All",
+            "title": "All boards overview",
+            "empty": "No cards in progress across your boards."
+        },
+        "verify": {
+            "command": "Verification command",
+            "commandPh": "e.g. go test ./... or pnpm test",
+            "metric": "Target metric (optional)",
+            "targetVal": "Target",
+            "frozen": "Frozen paths (immutable)",
+            "sectionTitle": "Verification & Autopilot",
+            "groupTitle": "Auto verification",
+            "commandDesc": "Executed directly by the host to judge each attempt",
+            "metricShort": "Target metric",
+            "metricDesc": "Optional benchmark metric and goal",
+            "frozenShort": "Frozen paths",
+            "frozenDesc": "Files agents must not edit",
+            "mode": "Verification",
+            "modeAuto": "AI Auto",
+            "modeCustom": "Custom",
+            "autoDesc": "AI automatically chooses and dry-runs the right check for each task",
+            "probeBtn": "Preview & test",
+            "autoBadge": "AI Auto",
+            "goalPh": "Optional: describe in plain language what counts as passing"
+        },
+        "autopilot": {
+            "enable": "Autopilot (iterate until verified)",
+            "keepOrRevert": "Keep improvements, undo regressions",
+            "reviewGate": "Independent code review",
+            "tracks": "Parallel branches",
+            "groupTitle": "Autopilot policy",
+            "enableShort": "Autopilot",
+            "enableDesc": "Iterate unattended until verification passes",
+            "keepOrRevertShort": "Keep or revert",
+            "reviewGateDesc": "Independent reviewer checks each diff",
+            "tracksDesc": "Explore ideas simultaneously in separate worktrees"
+        },
+        "runs": {
+            "emptyTitle": "No Autopilot runs yet",
+            "emptyDesc": "Start Autopilot on any card — AI will automatically choose and verify the right check for your project.",
+            "configure": "Autopilot settings",
+            "attempts": "attempts",
+            "kept": "kept",
+            "undone": "undone",
+            "replay": "Replay",
+            "stopReplay": "Stop replay",
+            "pause": "Pause",
+            "resume": "Resume",
+            "stop": "Stop",
+            "attemptStrip": "Attempt timeline",
+            "waitingFirst": "Waiting for first checkpoint…",
+            "target": "Target {{v}}",
+            "noMetricYet": "Waiting for baseline measurement…",
+            "diff": "Diff",
+            "diffTitle": "Attempt Diff",
+            "gitDiff": "Git Diff",
+            "verifyLog": "Verification Output",
+            "reviewGate": "Review Gate",
+            "colNext": "Next",
+            "colTrying": "Trying",
+            "colKept": "Kept",
+            "addIdeaPh": "Queue next idea…",
+            "addIdea": "Add to queue",
+            "checkNow": "Verify now",
+            "undoneCount": "{{n}} undone",
+            "merge": "Merge",
+            "openPr": "Open PR",
+            "noKeptYet": "No improvements kept yet.",
+            "viewRun": "View Run",
+            "startAutopilot": "Autopilot",
+            "startFailed": "Couldn't start Autopilot: {{error}}",
+            "landed": "Landed {{branch}} ({{result}})",
+            "status": {
+                "running": "Running",
+                "paused": "Paused",
+                "completed": "Completed",
+                "stopped": "Stopped",
+                "needs_you": "Needs you"
+            },
+            "baseline": "Baseline",
+            "crash": "Failed",
+            "rejected": "Rejected",
+            "rework": "Rework",
+            "cost": "Cost",
+            "reviewPass": "Pass",
+            "reviewFail": "Rework",
+            "noUndoneYet": "No reverted attempts.",
+            "track": {
+                "editing": "Editing",
+                "verifying": "Verifying",
+                "reviewing": "Reviewing",
+                "provisioning": "Preparing",
+                "idle": "Idle"
+            },
+            "keptOfTotal": "Kept / Total"
+        },
+        "dlg": {
+            "tabGeneral": "General",
+            "basics": "Basics",
+            "defaults": "Defaults",
+            "storage": "Storage",
+            "scheduling": "Scheduling",
+            "autoRunDesc": "Pick up To do cards automatically",
+            "pauseDesc": "Skip auto-run during peak hours",
+            "followDesc": "Track progress and report updates",
+            "worktreesDesc": "Isolate parallel edits on separate branches",
+            "worktreeBase": "Base ref",
+            "worktreeBaseDesc": "Starting ref for new worktrees",
+            "sync": "Sync"
         }
     },
     "liveTranslate": {
@@ -7682,7 +7909,7 @@
         },
         "obj": {
             "remove": "Remove",
-            "add": "Add a command, e.g. go test ./..."
+            "add": "Describe what counts as done, e.g. all unit tests pass and build succeeds"
         },
         "signoff": "The reviewer signs off",
         "filter": {
@@ -7886,6 +8113,15 @@
             "pincer": "Split by area, all at once",
             "race": "Same task, the best one kept",
             "cover": "Every step checked"
+        },
+        "plainTerms": "Plain engineering terms",
+        "plain": {
+            "cmd": "Lead",
+            "eng": "Builder",
+            "rev": "Reviewer",
+            "sco": "Explorer",
+            "deploy": "Start run",
+            "deleteTeam": "Delete team"
         }
     },
     "serverProblem": {
@@ -8001,5 +8237,55 @@
         "errorAuth": "Sign in or configure a share server token in Settings → Data to publish web pages.",
         "errorUnreachable": "Could not reach the share server. Check your network or Share Server URL in Settings → Data.",
         "openShareSettings": "Share settings"
+    },
+    "qq2006": {
+        "tagline": "Ready to code today?",
+        "groupPrefix": "Group: {{name}}",
+        "online": "Online",
+        "onlineTip": "Switch to Busy (mute QQ 2006 sounds)",
+        "busy": "Busy",
+        "busyTip": "Switch to Online (enable QQ 2006 sounds)",
+        "svcZone": "Space",
+        "svcZoneMsg": "Space popularity +1 today — welcome back to Alma!",
+        "svcMail": "Inbox",
+        "svcMailEmpty": "Inbox is clear — no unread threads waiting",
+        "svcPet": "Pet",
+        "svcPetMsg": "All clear! Your pixel buddy is watching your agents.",
+        "svcMusic": "Audition classic chime",
+        "svcGame": "Minesweeper",
+        "menu": "Menu",
+        "find": "Find",
+        "findTip": "Find threads and commands",
+        "safetyPrefix": "QQ Safety Tip: {{tip}}",
+        "chattingWith": "Chatting with Alma",
+        "toolSound": "Audition classic message chime",
+        "toolNudge": "Nudge window",
+        "toolSkin": "Switch theme",
+        "typing": "Typing…",
+        "folderPrefix": "Folder: {{path}}",
+        "statusOnline": "Online · All caught up",
+        "statusUnread": "{{count}} unread",
+        "statusTyping": "{{count}} typing…",
+        "statusWelcome": "QQ 2006 for Alma",
+        "muteTip": "Mute QQ 2006 sounds",
+        "unmuteTip": "Unmute QQ 2006 sounds",
+        "systemNotice": "QQ System Message",
+        "windowTitle": "QQ 2006",
+        "chatTitle": "Chatting with {{name}}",
+        "dockTitle": "QQ Toolbox",
+        "dockMin": "Collapse panel",
+        "winMin": "Minimize chat window",
+        "winMax": "Toggle wide chat window",
+        "winClose": "Close chat window",
+        "badgeTyping": "Typing…",
+        "badgeWaiting": "Waiting for reply!",
+        "switchSkin": "Skin",
+        "sfxMsg": "Beep",
+        "sfxKnock": "Knock",
+        "sfxCough": "Alert"
+    },
+    "lightbox": {
+        "hintSingle": "Scroll to zoom · Esc to close",
+        "hintMulti": "← → to browse · Scroll to zoom · Esc to close"
     }
 }

@@ -273,6 +273,15 @@
             "unsupported": "{{model}} không có chế độ Fast"
         },
         "branchFailed": "Không thể tạo nhánh",
+        "postBack": {
+            "send": "Gửi tới “{{title}}”",
+            "sendPlain": "Gửi tới cuộc trò chuyện gốc",
+            "sent": "Đã gửi tới “{{title}}”",
+            "sentPlain": "Đã gửi tới cuộc trò chuyện gốc",
+            "busy": "Cuộc trò chuyện đang bận, hãy thử lại sau giây lát",
+            "gone": "Cuộc trò chuyện đã bị xóa",
+            "failed": "Không gửi được câu trả lời"
+        },
         "forkCommand": {
             "description": "Tách cuộc trò chuyện này thành cuộc trò chuyện mới từ tin nhắn mới nhất"
         },
@@ -309,6 +318,7 @@
             "emptyHint": "Chưa cất gì. Nhấn {{key}} khi có tin nhắn trong ô nhập để cất nó."
         },
         "continueTurnMessage": "Tiếp tục",
+        "responseInterrupted": "Phản hồi bị gián đoạn. Nội dung ở trên có thể chưa đầy đủ; hãy gửi tin nhắn khác để tiếp tục.",
         "enterToContinue": "Nhấn Enter để tiếp tục, hoặc gõ tin nhắn",
         "loadSlow": "Vẫn đang tải cuộc trò chuyện này…",
         "loadFailed": "Không thể tải cuộc trò chuyện này",
@@ -353,7 +363,7 @@
         "askAnything": "Hỏi bất cứ điều gì — @ để chọn tệp, / để dùng lệnh",
         "expandComposer": "Mở rộng ô tin nhắn",
         "collapseComposer": "Thu gọn ô tin nhắn",
-        "moreOptions": "Tuỳ chọn khác",
+        "addMenu": "Thêm tệp và hơn nữa",
         "scheduledSend": {
             "menu": "Hẹn giờ gửi…",
             "title": "Hẹn giờ gửi",
@@ -627,6 +637,9 @@
             "submitDenyReason": "Gửi lý do từ chối",
             "alwaysAllowChat": "Cho phép trong cuộc trò chuyện này",
             "revoked": "Cuộc trò chuyện này sẽ hỏi trước khi dùng công cụ lần nữa",
+            "askDetail": "Công cụ hỏi trước khi chạy",
+            "autoDetail": "Chỉ lệnh nguy hiểm mới hỏi",
+            "bypassDetail": "Trong cuộc trò chuyện này không hỏi",
             "reasonRule": "Những lệnh như thế này có thể xoá hoặc ghi đè tệp, thay đổi kho lưu trữ, hoặc cài đặt phần mềm.",
             "reasonUnchecked": "Alma không thể kiểm tra lệnh này (không có mô hình công cụ, hoặc kiểm tra thất bại), nên hỏi trước.",
             "riskLow": "Rủi ro thấp",
@@ -1144,6 +1157,7 @@
         },
         "generalGroups": {
             "models": "Mô hình",
+            "permissions": "Quyền công cụ",
             "behavior": "Hành vi",
             "system": "Hệ thống"
         },
@@ -1257,7 +1271,10 @@
             "joinDiscord": "Tham gia Discord",
             "help": "Trợ giúp",
             "checkNow": "Kiểm tra ngay",
-            "feedbackTitle": "Phản hồi"
+            "feedbackTitle": "Phản hồi",
+            "mobileApp": "Ứng dụng di động",
+            "openTestFlight": "Mở TestFlight",
+            "downloadAPK": "Tải APK"
         },
         "memory": {
             "title": "Bộ nhớ",
@@ -1476,6 +1493,19 @@
             "updateAgents": "Cập nhật tất cả",
             "agentQueued": "Đang chờ",
             "agentUpdating": "Đang cập nhật",
+            "agentAccounts": "Tài khoản tác nhân",
+            "addAccount": "Thêm tài khoản…",
+            "addAccountTitle": "Thêm tài khoản",
+            "renameAccount": "Đổi tên tài khoản",
+            "removeAccount": "Gỡ tài khoản",
+            "removeAccountTitle": "Gỡ {{name}}?",
+            "removeAccountDescription": "Thư mục vẫn ở lại trên máy tính, cùng thông tin đăng nhập và các cuộc trò chuyện.",
+            "accountSignsIn": "Đăng nhập ở cuộc trò chuyện đầu tiên",
+            "accountNamePlaceholder": "Công việc",
+            "accountsFound": "Đã đăng nhập trên máy tính này",
+            "accountDir": "Thư mục",
+            "accountTaken": "Thư mục đó đã thuộc về một tài khoản khác.",
+            "accountFolder": "Không dùng được thư mục đó. Hãy nhập đường dẫn đầy đủ của một thư mục dành riêng cho tài khoản này.",
             "use": {
                 "title": "Sử dụng",
                 "both": "Alma và Herdr",
@@ -1495,6 +1525,7 @@
             "openLogFolder": "Mở thư mục nhật ký",
             "permissionRequest": {
                 "autoApprove": "Tự động phê duyệt mọi yêu cầu công cụ",
+                "defaultMode": "Chế độ quyền mặc định",
                 "highRiskOnly": "Chỉ hỏi với lệnh có rủi ro cao"
             },
             "analytics": {
@@ -1514,6 +1545,7 @@
             "configureProviders": "Cấu hình nhà cung cấp",
             "autoDetected": "Tự động",
             "autoDetectedDesc": "Được chọn theo nhà cung cấp của bạn. Bạn có thể chọn mô hình khác.",
+            "automatic": "Tự động chọn",
             "recommended": "Đề xuất",
             "notConfigured": "Chưa cấu hình mô hình công cụ",
             "notConfiguredDesc": "Cấu hình mô hình công cụ để có tiêu đề và quản lý bộ nhớ tốt hơn.",
@@ -1559,6 +1591,8 @@
             "acpProviderDesc": "Dùng nhà cung cấp ACP đã cấu hình như Codex CLI hoặc Gemini CLI.",
             "manageProviders": "Quản lý nhà cung cấp",
             "editor": "Mở không gian làm việc trong",
+            "editorChoose": "Chọn ứng dụng…",
+            "editorNotApp": "{{name}} không phải là ứng dụng có thể mở",
             "noAcpProviders": "Chưa cấu hình nhà cung cấp ACP nào."
         },
         "agents": {
@@ -1739,6 +1773,9 @@
             "acpIdleTimeoutMinutes": "Thời gian chờ nhàn rỗi của agent ACP",
             "acpIdleTimeoutDesc": "Tin nhắn tiếp theo sẽ nối lại phiên nếu agent hỗ trợ",
             "acpMaxIdleSessions": "Số agent ACP nhàn rỗi được giữ",
+            "codexEphemeralChats": "Dùng phiên Codex tạm thời trong trò chuyện",
+            "codexEphemeralDesc": "Codex (ACP) không lưu gì trong ~/.codex/sessions; cuộc trò chuyện vẫn ở trong Alma. Cần codex-acp 2.17 trở lên",
+            "codexEphemeralScheduled": "Dùng phiên Codex tạm thời trong tác vụ đã lên lịch",
             "imageOffloadAt": "Số ảnh giữ lại trong một yêu cầu",
             "imageOffloadDesc": "Khi yêu cầu trò chuyện chứa nhiều ảnh đến mức này, một nửa số ảnh cũ nhất sẽ được gửi dưới dạng đường dẫn tệp. 0 = không bao giờ",
             "showTokenUsage": "Hiển thị mức dùng token",
@@ -1783,6 +1820,11 @@
                 "autoDesc": "AI tự xác định kỹ năng nào cần dùng dựa trên ngữ cảnh",
                 "all": "Tất cả kỹ năng",
                 "none": "Không dùng kỹ năng"
+            },
+            "agentFollowUpBehavior": {
+                "title": "Nhấn Enter khi tác nhân đang làm việc",
+                "agent": "Chuyển cho tác nhân",
+                "stop": "Dừng lại rồi gửi"
             },
             "followUpBehavior": {
                 "title": "Tin nhắn tiếp theo",
@@ -1925,7 +1967,9 @@
             "addLabel": "Thêm nhãn",
             "noLabels": "Chưa tạo nhãn nào",
             "deleteLabelTitle": "Xoá nhãn",
-            "deleteLabelDesc": "Bạn có chắc muốn xoá nhãn này? Các cuộc trò chuyện dùng nhãn này sẽ không còn được gắn nhãn nữa."
+            "deleteLabelDesc": "Bạn có chắc muốn xoá nhãn này? Các cuộc trò chuyện dùng nhãn này sẽ không còn được gắn nhãn nữa.",
+            "sidebarSmart": "Thông minh",
+            "sidebarSmartDesc": "Tự động phân nhóm theo chủ đề bằng AI"
         },
         "network": {
             "title": "Mạng",
@@ -2006,6 +2050,14 @@
         },
         "mobileRelay": {
             "title": "Truy cập từ xa",
+            "signIn": {
+                "away": "Khi ra ngoài, điện thoại của bạn không kết nối được với máy tính này.",
+                "soon": "Sau đó, khi ra ngoài điện thoại sẽ không kết nối được với máy tính này.",
+                "key": "Relay từ chối khoá của máy tính này",
+                "expiring": "Phiên đăng nhập truy cập từ xa hết hạn vào {{date}}",
+                "expired": "Phiên đăng nhập truy cập từ xa đã hết hạn",
+                "refused": "Relay từ chối đăng nhập của máy tính này"
+            },
             "description": "Kết nối qua relay nên không cần mở cổng.",
             "relayConnection": "Kết nối relay",
             "deviceName": "Tên thiết bị",
@@ -2383,6 +2435,10 @@
                 "label": "Lượt tiếp theo",
                 "description": "Cuộn cuộc trò chuyện đang mở tới lời nhắc tiếp theo, hoặc qua cuối tới hết"
             },
+            "retryTurn": {
+                "label": "Thử lại lượt bị gián đoạn",
+                "description": "Chạy lại lượt bị ngắt giữa chừng, tiếp tục từ các bước đã xong"
+            },
             "regenerateTitle": {
                 "label": "Tạo lại tiêu đề",
                 "description": "Đặt tên lại cuộc trò chuyện đang mở dựa trên nội dung hiện tại"
@@ -2668,7 +2724,11 @@
             "emptyHint": "Hãy yêu cầu tác nhân làm việc gì đó theo lịch, ví dụ \"mỗi sáng lúc 9 giờ, tóm tắt hộp thư đến của tôi\".",
             "deleteTitle": "Xoá tác vụ theo lịch này?",
             "deleteDesc": "Nó sẽ không chạy nữa. Các cuộc trò chuyện nó đã ghi vẫn còn.",
-            "postToThread": "Đăng kết quả vào cuộc trò chuyện",
+            "chat": "Cuộc trò chuyện",
+            "chatNew": "Cuộc trò chuyện mới cho mỗi lần chạy",
+            "chatOwn": "Một cuộc trò chuyện cho mọi lần chạy",
+            "chatPick": "Chọn cuộc trò chuyện…",
+            "chatCurrent": "Cuộc trò chuyện hiện tại",
             "move": "Chuyển sang cuộc trò chuyện khác",
             "moveEmpty": "Không có cuộc trò chuyện",
             "moveSearch": "Tìm cuộc trò chuyện",
@@ -3546,6 +3606,19 @@
         "git": {
             "title": "Git",
             "commitMessageLanguage": "Ngôn ngữ thông điệp commit",
+            "defaultRemote": "Remote Git mặc định",
+            "defaultRemoteDesc": "Alma tự chọn remote nếu bạn để trống hoặc kho không có remote này.",
+            "defaultBaseBranch": "Nhánh gốc mặc định",
+            "defaultBaseBranchDesc": "Nhánh gốc riêng của dự án được ưu tiên. Nhập HEAD để dùng bản đang checkout của dự án.",
+            "branchPrefix": "Tiền tố nhánh",
+            "branchPrefixDesc": "Chỉ áp dụng cho tên nhánh do Alma tạo.",
+            "pushAfterCommit": "Push sau khi commit",
+            "pushAfterCommitDesc": "Tự động push nhánh hiện tại sau khi commit trong bảng Git trên máy tính hoặc web. Không bao giờ force push.",
+            "commitInstructions": "Hướng dẫn viết thông điệp commit",
+            "commitInstructionsDesc": "Yêu cầu thêm cho thông điệp commit do AI tạo. Tối đa 4.000 ký tự.",
+            "instructionsTooLong": "Chưa lưu. Hãy rút ngắn hướng dẫn còn tối đa 4.000 ký tự.",
+            "invalidName": "Chưa lưu. Hãy dùng tên Git hợp lệ, tối đa 100 byte.",
+            "invalidPrefix": "Chưa lưu. Hãy dùng tiền tố nhánh hợp lệ, tối đa 99 byte.",
             "poweredByAlma": "Huy hiệu Powered by Alma",
             "poweredByAlmaDesc": "Mô tả PR, issue và tài liệu Alma viết sẽ kết thúc bằng một huy hiệu nhỏ",
             "leadFixCI": "Gửi CI lỗi trở lại cuộc trò chuyện",
@@ -3593,6 +3666,8 @@
             "dismiss": "Bỏ qua",
             "heading": "Bot cá nhân",
             "badgeDefault": "Mặc định",
+            "unanswered": "Máy chủ của Alma hiện không phản hồi cho bot và phòng. Hãy khởi động lại Alma; nếu vẫn không được, hãy cài lại phiên bản mới nhất.",
+            "tryAgain": "Thử lại",
             "badgeDisabled": "Đang tắt",
             "spentBudget": "Đã chi {{spent}} / {{budget}}",
             "groupCount_one": "{{count}} nhóm",
@@ -3983,10 +4058,14 @@
         "quota": {
             "title": "Hạn mức còn lại",
             "pin": "Hiện trong thanh bên",
-            "unpin": "Gỡ khỏi thanh bên"
+            "unpin": "Gỡ khỏi thanh bên",
+            "off": "Tắt",
+            "offDone": "Đã tắt hạn mức còn lại",
+            "offHint": "Alma không đọc nữa. Bật lại trong Cài đặt → Chung → Tính năng hiển thị."
         },
         "background": {
             "shelf": "Nền",
+            "running": "{{count}} đang chạy",
             "title": "Phiên chạy nền",
             "hint": "Đánh dấu yêu thích để giữ trên danh sách chính",
             "banner": "Phiên chạy nền",
@@ -4163,6 +4242,24 @@
             "archiveGroup": "Lưu trữ nhóm",
             "ungroupAll": "Bỏ nhóm tất cả",
             "menu": "Tuỳ chọn nhóm"
+        },
+        "smart": {
+            "title": "Phân loại thông minh",
+            "reclassify": "Phân loại lại",
+            "reclassifyTip": "Phân nhóm lại tất cả phiên bằng Mô hình công cụ",
+            "classifying": "Đang phân loại…",
+            "uncategorized": "Chưa phân loại",
+            "noToolModel": "Hãy cấu hình Mô hình công cụ trong Cài đặt để bật phân loại thông minh.",
+            "openSettings": "Mở Cài đặt",
+            "failed": "Phân loại thông minh thất bại.",
+            "categoryMenu": "Tùy chọn danh mục",
+            "renameCategory": "Đổi tên danh mục…",
+            "renameCategoryTitle": "Đổi tên danh mục",
+            "namePlaceholder": "Tên danh mục",
+            "emptyName": "Nhập tên danh mục",
+            "deleteCategory": "Xóa danh mục",
+            "moveToCategory": "Danh mục thông minh",
+            "moveToUncategorized": "Chuyển sang Chưa phân loại"
         }
     },
     "windowControls": {
@@ -6420,6 +6517,11 @@
             "groupByWorkspace": "Nhóm theo không gian làm việc",
             "groupByStatus": "Nhóm theo trạng thái",
             "wsStyle": "Kiểu không gian làm việc",
+            "filter": "Lọc",
+            "unreadOnly": "Chỉ chưa đọc",
+            "groupAndSort": "Nhóm và sắp xếp",
+            "manageWorkspace": "Quản lý {{name}}",
+            "wsStyleFilter": "Biểu tượng lọc",
             "wsStyleChips": "Chip",
             "wsStyleCards": "Thẻ",
             "wsStyleDeck": "Bộ bài",
@@ -6441,7 +6543,9 @@
             "later": "Sau",
             "queuePill": "{{blocked}} đang chờ bạn, {{done}} đã xong",
             "mutedMark": "Đã tắt tiếng",
-            "asleep": "Đang ngủ"
+            "asleep": "Đang ngủ",
+            "grouping": "Phân nhóm",
+            "groupBySmart": "Phân loại thông minh"
         },
         "scrub": {
             "label": "Nhảy theo thời gian và dự án",
@@ -6459,6 +6563,8 @@
             "hintWorkspace": "không gian làm việc",
             "moreAgents": "Cài thêm tác nhân…",
             "defaultTip": "Cuộc trò chuyện {{agent}} mới (bấm chuột phải để mở menu)",
+            "defaultTipIn": "Cuộc trò chuyện {{agent}} mới trong {{name}} (bấm chuột phải để mở menu)",
+            "in": "Tạo mới trong {{name}}",
             "defaultBadge": "Mặc định"
         },
         "sort": {
@@ -7131,6 +7237,12 @@
             "missing": "{{name}} không còn trên {{computer}}",
             "tooBig": "{{name}} vượt quá 1 MB, quá lớn để hiển thị ở đây",
             "failed": "Không thể lấy {{name}} từ {{computer}}"
+        },
+        "smart": {
+            "classifyFailed": "Không thể phân loại phiên: {{error}}",
+            "assignFailed": "Không thể chuyển cuộc trò chuyện sang danh mục: {{error}}",
+            "renameFailed": "Không thể đổi tên danh mục: {{error}}",
+            "removeFailed": "Không thể xóa danh mục: {{error}}"
         }
     },
     "themePicker": {
@@ -7213,7 +7325,10 @@
         "paneLeft": "Trái",
         "paneRight": "Phải",
         "paneTop": "Trên",
-        "paneBottom": "Dưới"
+        "paneBottom": "Dưới",
+        "goneNote": "Tệp này không còn nữa. Dưới đây là nội dung cuộc trò chuyện này đã viết.",
+        "unreachNote": "Hiện không đọc được tệp này. Dưới đây là nội dung cuộc trò chuyện này đã viết.",
+        "allChanges": "Hiện tất cả {{count}} thay đổi"
     },
     "board": {
         "title": "Bảng",
@@ -7269,6 +7384,7 @@
         "parallelMore": "Nhiều hơn",
         "follow": "Tác nhân cá nhân theo dõi",
         "archiveDone": "Lưu trữ trò chuyện của thẻ khi xong",
+        "worktrees": "Mỗi thẻ một Git worktree riêng",
         "storeInProject": "Lưu vào dự án",
         "syncIssues": "Đồng bộ vấn đề",
         "issueLabel": "Chỉ với nhãn",
@@ -7318,6 +7434,122 @@
             "openFailed": "Không thể mở {{name}}",
             "prev": "Trước",
             "next": "Tiếp"
+        },
+        "worktreeBase": "Nhánh gốc worktree (tuỳ chọn)",
+        "view": {
+            "board": "Bảng",
+            "runs": "Lượt chạy"
+        },
+        "overview": {
+            "short": "Tất cả",
+            "title": "Tổng quan mọi bảng",
+            "empty": "Không có thẻ nào đang chạy."
+        },
+        "verify": {
+            "command": "Lệnh kiểm chứng",
+            "commandPh": "vd: go test ./... hoặc pnpm test",
+            "metric": "Chỉ số mục tiêu (tuỳ chọn)",
+            "targetVal": "Mục tiêu",
+            "frozen": "Đường dẫn cố định",
+            "sectionTitle": "Xác minh & Tự lái",
+            "groupTitle": "Xác minh xác định",
+            "commandDesc": "Chạy trực tiếp trên máy chủ để chấm từng lần thử",
+            "metricShort": "Chỉ số mục tiêu",
+            "metricDesc": "Chỉ số đo lường và đích tùy chọn",
+            "frozenShort": "Đường dẫn cố định",
+            "frozenDesc": "Tệp tác nhân không được sửa",
+            "mode": "Verification",
+            "modeAuto": "AI Auto",
+            "modeCustom": "Custom",
+            "autoDesc": "AI automatically chooses and dry-runs the right check for each task",
+            "probeBtn": "Preview & test",
+            "autoBadge": "AI Auto",
+            "goalPh": "Optional: describe in plain language what counts as passing"
+        },
+        "autopilot": {
+            "enable": "Tự lái (lặp tới khi đạt kiểm chứng)",
+            "keepOrRevert": "Giữ cải thiện, hoàn tác khi tụt",
+            "reviewGate": "Cổng duyệt độc lập không ngữ cảnh",
+            "tracks": "Luồng song song",
+            "groupTitle": "Chính sách tự lái",
+            "enableShort": "Tự lái",
+            "enableDesc": "Lặp tự động cho đến khi vượt qua xác minh",
+            "keepOrRevertShort": "Giữ tốt, hoàn tác xấu",
+            "reviewGateDesc": "Trình duyệt độc lập kiểm tra từng diff",
+            "tracksDesc": "Thử nghiệm song song trên các worktree riêng"
+        },
+        "runs": {
+            "emptyTitle": "Chưa có lượt chạy tự lái nào",
+            "emptyDesc": "Gắn lệnh kiểm chứng cho bảng hoặc thẻ để chạy lặp tự động.",
+            "configure": "Cấu hình kiểm chứng",
+            "attempts": "lần thử",
+            "kept": "đã giữ",
+            "undone": "đã hoàn tác",
+            "replay": "Phát lại",
+            "stopReplay": "Dừng phát",
+            "pause": "Tạm dừng",
+            "resume": "Tiếp tục",
+            "stop": "Dừng",
+            "attemptStrip": "Dòng thời gian thử nghiệm",
+            "waitingFirst": "Đang chờ điểm kiểm chứng đầu tiên…",
+            "target": "Mục tiêu {{v}}",
+            "noMetricYet": "Đang đo mức cơ sở…",
+            "diff": "Diff",
+            "diffTitle": "Khác biệt lần thử",
+            "gitDiff": "Git Diff",
+            "verifyLog": "Nhật ký kiểm chứng",
+            "reviewGate": "Cổng duyệt",
+            "colNext": "Tiếp theo",
+            "colTrying": "Đang thử",
+            "colKept": "Đã giữ",
+            "addIdeaPh": "Thêm ý tưởng tiếp theo…",
+            "addIdea": "Thêm vào hàng đợi",
+            "checkNow": "Kiểm chứng ngay",
+            "undoneCount": "{{n}} đã hoàn tác",
+            "merge": "Hợp nhất",
+            "openPr": "Tạo PR",
+            "noKeptYet": "Chưa có cải thiện nào được giữ.",
+            "viewRun": "Xem lượt chạy",
+            "startAutopilot": "Tự lái",
+            "startFailed": "Không thể khởi chạy tự lái: {{error}}",
+            "landed": "Đã hợp nhất {{branch}} ({{result}})",
+            "status": {
+                "running": "Đang chạy",
+                "paused": "Tạm dừng",
+                "completed": "Hoàn tất",
+                "stopped": "Đã dừng",
+                "needs_you": "Cần bạn"
+            },
+            "baseline": "Cơ sở",
+            "crash": "Lỗi",
+            "rejected": "Từ chối",
+            "rework": "Làm lại",
+            "cost": "Chi phí",
+            "reviewPass": "Đạt",
+            "reviewFail": "Cần sửa",
+            "noUndoneYet": "Chưa có lần thử bị hoàn tác.",
+            "track": {
+                "editing": "Đang sửa",
+                "verifying": "Đang kiểm tra",
+                "reviewing": "Đang duyệt",
+                "provisioning": "Chuẩn bị",
+                "idle": "Rảnh"
+            },
+            "keptOfTotal": "Đã giữ / Tổng"
+        },
+        "dlg": {
+            "tabGeneral": "Chung",
+            "basics": "Cơ bản",
+            "defaults": "Mặc định",
+            "storage": "Lưu trữ",
+            "scheduling": "Lập lịch",
+            "autoRunDesc": "Tự động nhận thẻ Cần làm",
+            "pauseDesc": "Tạm dừng tự chạy vào giờ cao điểm",
+            "followDesc": "Theo dõi tiến độ và báo cáo",
+            "worktreesDesc": "Tách các chỉnh sửa song song sang nhánh riêng",
+            "worktreeBase": "Nhánh gốc",
+            "worktreeBaseDesc": "Tham chiếu gốc cho worktree mới",
+            "sync": "Đồng bộ"
         }
     },
     "liveTranslate": {
@@ -7587,7 +7819,7 @@
         },
         "obj": {
             "remove": "Xoá",
-            "add": "Thêm lệnh, ví dụ: go test ./..."
+            "add": "Describe what counts as done, e.g. all unit tests pass and build succeeds"
         },
         "signoff": "Người đánh giá ký duyệt",
         "filter": {
@@ -7787,6 +8019,15 @@
             "pincer": "Chia theo khu vực, làm song song",
             "race": "Cùng một việc, giữ kết quả tốt nhất",
             "cover": "Mọi bước đều được kiểm tra"
+        },
+        "plainTerms": "Dùng thuật ngữ kỹ thuật thông thường",
+        "plain": {
+            "cmd": "Trưởng nhóm",
+            "eng": "Kỹ sư",
+            "rev": "Duyệt mã",
+            "sco": "Khám phá",
+            "deploy": "Bắt đầu chạy",
+            "deleteTeam": "Xoá nhóm"
         }
     },
     "bots": {
