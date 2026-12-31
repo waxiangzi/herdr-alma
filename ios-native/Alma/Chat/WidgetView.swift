@@ -567,7 +567,7 @@ struct WidgetView: View {
     private var seamless: Bool { part?.widgetSeamless ?? false }
     private var title: String {
         let t = (titleOverride ?? part?.widgetTitle ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        return t.isEmpty ? String(localized: "Interactive Card") : t
+        return t.isEmpty ? String(localized: "Interactive card") : t
     }
     private var subtitle: String {
         (descriptionOverride ?? part?.widgetDescription ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -758,7 +758,7 @@ struct WidgetView: View {
                     .buttonStyle(.plain)
                     .disabled(isBusy)
                     .fixedSize(horizontal: true, vertical: false)
-                    .accessibilityLabel(Text("Update Published Page"))
+                    .accessibilityLabel(Text("Update published page"))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -918,6 +918,15 @@ enum CardShareFormat {
             : String(localized: "Expires \(String(expiresAt.prefix(10)))")
     }
 
+    /// A page in one quiet line. `expiry`: also say that it never expires.
+    static func about(_ share: CardShareInfo, expiry always: Bool = false) -> String {
+        var parts = [views(share.viewCount)]
+        if always || !share.expiresAt.isEmpty { parts.append(expiry(share.expiresAt)) }
+        if share.isPasscodeProtected { parts.append(String(localized: "Passcode")) }
+        if share.hasUpdate() { parts.append(String(localized: "Update available")) }
+        return parts.joined(separator: " · ")
+    }
+
     static func expirationMenuTitle(_ expiresAt: String) -> String {
         expiresAt.isEmpty
             ? String(localized: "Expiration: Never")
@@ -947,7 +956,7 @@ private struct WidgetFullScreenSheet: View {
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button(action: onShare) {
-                            Image(systemName: "square.and.arrow.up")
+                            Label("Share", systemImage: "square.and.arrow.up")
                         }
                     }
                 }
@@ -984,44 +993,17 @@ struct WidgetShareManageSheet: View {
                     }
                 }
                 if let share {
-                    Section("Public Web Link") {
+                    Section("Public web link") {
                         VStack(alignment: .leading, spacing: SettingsGrid.stackGapY) {
                             Text(share.shareUrl)
                                 .font(.footnote.monospaced())
                                 .textSelection(.enabled)
-                            HStack(spacing: 10) {
-                                HStack(spacing: 4) {
-                                    Image(systemName: "eye")
-                                        .font(.caption)
-                                    Text(CardShareFormat.views(share.viewCount))
-                                        .font(.caption)
-                                    if isRefreshing {
-                                        ProgressView().controlSize(.mini)
-                                    }
-                                }
-                                .foregroundStyle(Theme.Text.secondary)
-
-                                if share.isPasscodeProtected {
-                                    HStack(spacing: 3) {
-                                        Image(systemName: "lock.fill")
-                                            .font(.caption2)
-                                        Text("Passcode")
-                                            .font(.caption2.weight(.medium))
-                                    }
-                                    .foregroundStyle(Theme.Status.waiting)
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 2)
-                                    .background(Theme.Status.waiting.opacity(0.14), in: Capsule())
-                                }
-
-                                HStack(spacing: 3) {
-                                    Image(systemName: "clock")
-                                        .font(.caption)
-                                    Text(CardShareFormat.expiry(share.expiresAt))
-                                        .font(.caption)
-                                }
-                                .foregroundStyle(Theme.Text.secondary)
+                            HStack(spacing: 6) {
+                                Text(CardShareFormat.about(share, expiry: true))
+                                if isRefreshing { ProgressView().controlSize(.mini) }
                             }
+                            .font(.footnote)
+                            .foregroundStyle(Theme.Text.secondary)
                         }
                         .padding(.vertical, 2)
 
@@ -1049,7 +1031,7 @@ struct WidgetShareManageSheet: View {
                     Section {
                         HStack(spacing: SettingsGrid.inlineGapX) {
                             Image(systemName: share.isPasscodeProtected ? "lock.fill" : "globe")
-                                .foregroundStyle(share.isPasscodeProtected ? Theme.Status.waiting : Theme.Text.secondary)
+                                .foregroundStyle(Theme.Text.secondary)
                                 .font(.subheadline)
                             Text(share.isPasscodeProtected ? "Protected with a passcode" : "Anyone with the link can view")
                                 .font(.footnote)
@@ -1081,7 +1063,7 @@ struct WidgetShareManageSheet: View {
                         } label: {
                             HStack {
                                 Label(
-                                    share.isPasscodeProtected ? "Change Passcode" : "Set Passcode",
+                                    share.isPasscodeProtected ? "Change passcode" : "Set passcode",
                                     systemImage: "key"
                                 )
                                 Spacer()
@@ -1095,28 +1077,25 @@ struct WidgetShareManageSheet: View {
                             Button(role: .destructive) {
                                 removePasscode(slug: share.slug)
                             } label: {
-                                Label("Remove Passcode", systemImage: "lock.open")
+                                Label("Remove passcode", systemImage: "lock.open")
                             }
                             .disabled(isBusy)
                             .accessibilityIdentifier("cardShare.removePasscode")
                         }
                     } header: {
-                        Text("Passcode Protection")
+                        Text("Passcode protection")
                     }
 
                     Section("Manage") {
                         if let onUpdate {
                             Button(action: onUpdate) {
                                 HStack {
-                                    Label("Update Published Page", systemImage: "arrow.clockwise")
+                                    Label("Update published page", systemImage: "arrow.clockwise")
                                     Spacer()
                                     if hasUpdate {
                                         Text("Update available")
-                                            .font(.caption2.weight(.medium))
-                                            .foregroundStyle(Theme.Status.waiting)
-                                            .padding(.horizontal, 7)
-                                            .padding(.vertical, 2)
-                                            .background(Theme.Status.waiting.opacity(0.14), in: Capsule())
+                                            .font(.footnote)
+                                            .foregroundStyle(Theme.Text.secondary)
                                     }
                                 }
                             }
@@ -1148,7 +1127,7 @@ struct WidgetShareManageSheet: View {
                                 if store.share(for: sourceKey, computer: computer) == nil { dismiss() }
                             }
                         } label: {
-                            Label("Stop Sharing", systemImage: "trash")
+                            Label("Stop sharing", systemImage: "trash")
                         }
                         .disabled(isBusy)
                     }

@@ -1929,7 +1929,7 @@ struct AgentScreenMenu: View {
                     .disabled(size <= TerminalTextSize.range.lowerBound)
                 Button {} label: { Text("\(Int(size.rounded())) pt") }
                     .disabled(true)
-                    .accessibilityLabel(String(localized: "Text Size"))
+                    .accessibilityLabel(String(localized: "Text size"))
                     .accessibilityValue("\(Int(size.rounded())) pt")
                 Button { step(1) } label: { Label("Larger Text", systemImage: "textformat.size.larger") }
                     .disabled(size >= TerminalTextSize.range.upperBound)

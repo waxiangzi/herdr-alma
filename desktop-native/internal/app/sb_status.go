@@ -427,7 +427,7 @@ func (a *App) sbStatusRow(c *ui.Context, p *theme.Palette, r sbStatusRow) {
 	foldClicked := false
 	row.Children(func() {
 		foldClicked = a.sbNestChevron(c, p, id, r.kids, fg)
-		ui.Box(c).Size(12, 12).Shrink(0).Justify(ui.Center).AlignItems(ui.Center).Children(func() {
+		ui.Box(c).Size(16, 16).Shrink(0).Justify(ui.Center).AlignItems(ui.Center).Children(func() {
 			switch r.kind {
 			case sbStNeeds:
 				dot := sbAmber
