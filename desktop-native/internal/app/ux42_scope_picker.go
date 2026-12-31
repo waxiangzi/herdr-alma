@@ -139,23 +139,18 @@ func (a *App) ux42Filter(c *ui.Context, p *theme.Palette) {
 		return
 	}
 	title := i18n.T("sidebar.contextMenu.spaceTitle", "Workspaces and projects")
-	ui.Box(c).Width(4.875).Shrink(0)
-	b := ui.ButtonBase(c.Key("ux42-trigger")).Shrink(0).Gap(4.875).AlignItems(ui.Center).Label(title).Tooltip(title)
+	var b ui.Element
 	if label != "" {
 		icon := luFolderTree
 		if a.ux72Cur() != nil {
 			icon = luLayers
 		}
+		ui.Box(c).Width(4.875).Shrink(0)
+		b = ui.ButtonBase(c.Key("ux42-trigger")).Shrink(0).Gap(4.875).AlignItems(ui.Center).Label(title).Tooltip(title)
 		a.sbmoPillLook(c, p, b, icon, label)
 	} else {
-		fg := p.MutedForeground.Alpha(0.8)
-		if b.Hovered() || ux42.open {
-			fg = p.Foreground
-			b.Background(p.Foreground.Alpha(0.08))
-		}
-		b.Size(22.75, 22.75).Radius(999).Justify(ui.Center).Transition(colorFade(hoverDuration)).Children(func() {
-			ui.Icon(c, luLayers).Size(12, 12).TextColor(fg)
-		})
+		a.sbFootGap(c)
+		b = footIcon(c, p, "ux42-trigger", luLayers, title, ux42.open, nil)
 	}
 	if b.Clicked() {
 		ux42.open = !ux42.open
@@ -296,7 +291,7 @@ func (a *App) ux42Popover(c *ui.Context, p *theme.Palette, trig ui.Element) {
 						ui.Icon(c, icon).Size(13, 13).Shrink(0).TextColor(p.MutedForeground)
 						ui.Text(c, name).FontSize(textSm).LineHeight(lhSm).TextColor(fg).MaxLines(1).Ellipsis("…").Grow(1).Shrink(1).TextAlign(ui.Start)
 						if id == "" && len(unread) > 0 || isSpace && ux42SpaceUnread(names[spID], unread) || isProject && unread[id] {
-							ui.Box(c).Size(6, 6).Radius(3).Background(sbSky.Alpha(0.7)).Shrink(0)
+							ui.Box(c).Size(6, 6).Radius(3).Background(sbNewsInk(p)).Shrink(0)
 						}
 						if isSpace && (hov || st.armed == spID) {
 							acted = a.ux42SpaceActions(c, p, names[spID])

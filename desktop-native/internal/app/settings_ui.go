@@ -230,6 +230,18 @@ func (a *App) settingsUI(c *ui.Context, p *theme.Palette) {
 						s.set("ui.replyStyle", v)
 					}
 				}}))
+			if vbMac {
+				glassOn := s.get(vbGlassPath) != false
+				a2Mark(c, p, "settings-ui-translucent-glass", sRowOf(c.Key(vbGlassPath), p, sRowSpec{
+					title: T("settings.ui.translucentGlass", "Translucent glass"),
+					desc:  T("settings.ui.translucentGlassDesc", "Let the desktop show softly behind the sidebar and dark panels"),
+					reset: s.resetFor(vbGlassPath),
+					control: func() {
+						if sSwitch(c, p, T("settings.ui.translucentGlass", "Translucent glass"), glassOn) {
+							s.set(vbGlassPath, !glassOn)
+						}
+					}}))
+			}
 		})
 
 		sGroup(c.Key("sidebar"), p, T("settings.groups.sidebar", "Sidebar"), func() {
@@ -238,12 +250,14 @@ func (a *App) settingsUI(c *ui.Context, p *theme.Palette) {
 				"project": T("settings.ui.sidebarProjectDesc", ""),
 				"simple":  T("settings.ui.sidebarSimpleDesc", ""),
 				"gtd":     T("settings.ui.sidebarGtdDesc", ""),
+				"smart":   T("settings.ui.sidebarSmartDesc", "AI-grouped by topic"),
 			}[mode]
 			seg("settings-ui-sidebar", "ui.sidebarMode", T("settings.ui.sidebarMode", "Sidebar mode"), desc, []selOpt{
 				{"project", T("settings.ui.sidebarProject", "Projects")},
 				{"simple", T("settings.ui.sidebarSimple", "Simple")},
 				{"gtd", T("settings.ui.sidebarGtd", "GTD")},
-			}, siUiFolderKanban, siUiList, siUiLayoutGrid)
+				{"smart", T("settings.ui.sidebarSmart", "Smart")},
+			}, siUiFolderKanban, siUiList, siUiLayoutGrid, ux23ISparkles)
 			sortMode := z9NormalizeSort(s.str("ui.projectThreadSort"))
 			sortDesc := T("settings.ui.projectThreadSortRecentDesc", "Active and newly updated chats move to the top")
 			if sortMode == z9SortManual {

@@ -273,6 +273,15 @@
       "unsupported": "{{model}} Fast modu yok"
     },
     "branchFailed": "Branch oluşturulamıyor",
+    "postBack": {
+      "send": "“{{title}}” sohbetine gönder",
+      "sendPlain": "Ait olduğu sohbete gönder",
+      "sent": "“{{title}}” sohbetine gönderildi",
+      "sentPlain": "Ait olduğu sohbete gönderildi",
+      "busy": "Sohbet meşgul, birazdan yeniden deneyin",
+      "gone": "Sohbet silinmiş",
+      "failed": "Yanıt gönderilemedi"
+    },
     "forkCommand": {
       "description": "Son mesajından yeni chat fork et"
     },
@@ -309,6 +318,7 @@
       "emptyHint": "Henüz deftere koyulan şey yok. Kutu içindeki mesajla birlikte {{key}} tuşuna basıp deftere koyun."
     },
     "continueTurnMessage": "Devam et",
+    "responseInterrupted": "Yanıt kesildi. Yukarıdaki içerik eksik olabilir; devam etmek için yeni bir mesaj gönderin.",
     "enterToContinue": "Devam etmek için Enter tuşuna basın, ya da bir mesaj yazın",
     "loadSlow": "Bu konuşma hala yükleniyor…",
     "loadFailed": "Bu konuşma yüklenemedi",
@@ -353,7 +363,7 @@
     "askAnything": "Her şeyi sorun — dosyalar için @, komutlar için /",
     "expandComposer": "Mesaj kutusunu genişlet",
     "collapseComposer": "Mesaj kutusunu daralt",
-    "moreOptions": "Daha fazla seçenek",
+    "addMenu": "Dosya ekle ve daha fazlası",
     "scheduledSend": {
       "menu": "Gönderi planla…",
       "title": "Gönderi planla",
@@ -628,6 +638,9 @@
       "submitDenyReason": "Reddetme nedenini gönder",
       "alwaysAllowChat": "Bu sohbette izin ver",
       "revoked": "Bu sohbet araçları tekrar kullanmadan önce sorar",
+      "askDetail": "Araçlar çalışmadan önce sorar",
+      "autoDetail": "Yalnızca tehlikeli komutlar sorar",
+      "bypassDetail": "Bu sohbette hiçbir şey sormaz",
       "reasonRule": "Bu tür komutlar dosyaları silebilir veya üzerine yazabilir, deposunu değiştirebilir veya yazılım yükleyebilir.",
       "reasonUnchecked": "Alma bu komutu kontrol edemedi (araç modeli yok veya kontrol başarısız oldu), bu yüzden önce sorar.",
       "riskLow": "Düşük risk",
@@ -1145,6 +1158,7 @@
     },
     "generalGroups": {
       "models": "Modeller",
+      "permissions": "Araç izinleri",
       "behavior": "Davranış",
       "system": "Sistem"
     },
@@ -1258,7 +1272,10 @@
       "joinDiscord": "Discord'a katıl",
       "help": "Yardım",
       "checkNow": "Şimdi denetle",
-      "feedbackTitle": "Geri bildirim"
+      "feedbackTitle": "Geri bildirim",
+      "mobileApp": "Mobil uygulama",
+      "openTestFlight": "TestFlight'ı aç",
+      "downloadAPK": "APK'yı indir"
     },
     "memory": {
       "title": "Bellek",
@@ -1492,6 +1509,7 @@
       "openLogFolder": "Kayıt Klasörünü aç",
       "permissionRequest": {
         "autoApprove": "Tüm araç isteklerini otomatik onayla",
+        "defaultMode": "Varsayılan izin modu",
         "highRiskOnly": "Sadece yüksek riskli komutlar için sor"
       },
       "analytics": {
@@ -1574,6 +1592,8 @@
       "acpProviderDesc": "Codex CLI veya Gemini CLI gibi yapılandırılmış bir ACP sağlayıcı kullan.",
       "manageProviders": "Sağlayıcıları Yönet",
       "editor": "Çalışma Alanlarını Burada Aç",
+      "editorChoose": "Uygulama seç…",
+      "editorNotApp": "{{name}} açılabilir bir uygulama değil",
       "noAcpProviders": "Henüz ACP sağlayıcı yapılandırılmadı."
     },
     "agents": {
@@ -1754,6 +1774,9 @@
       "acpIdleTimeoutMinutes": "ACP ajanı boşta kalma zaman aşımı",
       "acpIdleTimeoutDesc": "Sonraki mesajınız, ajan destekliyorsa oturumu sürdürür",
       "acpMaxIdleSessions": "Saklanan boşta ACP ajanı",
+      "codexEphemeralChats": "Sohbetlerde geçici Codex oturumları",
+      "codexEphemeralDesc": "Codex (ACP) ~/.codex/sessions içine kayıt bırakmaz; sohbet Alma'da kalır. codex-acp 2.17 veya üstü gerekir",
+      "codexEphemeralScheduled": "Zamanlanmış görevlerde geçici Codex oturumları",
       "imageOffloadAt": "İstekte tutulan görsel sayısı",
       "imageOffloadDesc": "Bir sohbetin isteği bu kadar görsel taşıdığında en eski yarısı dosya yolu olarak gönderilir. 0 = asla",
       "showTokenUsage": "Token Kullanımını Göster",
@@ -1798,6 +1821,11 @@
         "autoDesc": "Yapay zekâ bağlama göre hangi skill'lerin kullanılacağını kendisi belirler",
         "all": "Tüm Skill'ler",
         "none": "Skill Yok"
+      },
+      "agentFollowUpBehavior": {
+        "title": "Ajan çalışırken Enter",
+        "agent": "Ajana ilet",
+        "stop": "Durdur, sonra gönder"
       },
       "followUpBehavior": {
         "title": "Takip mesajları",
@@ -1940,7 +1968,9 @@
       "addLabel": "Etiket Ekle",
       "noLabels": "Henüz etiket oluşturulmadı",
       "deleteLabelTitle": "Etiketi Sil",
-      "deleteLabelDesc": "Bu etiketi silmek istediğinizden emin misiniz? Bu etiketi kullanan konular artık onunla etiketlenmez."
+      "deleteLabelDesc": "Bu etiketi silmek istediğinizden emin misiniz? Bu etiketi kullanan konular artık onunla etiketlenmez.",
+      "sidebarSmart": "Akıllı",
+      "sidebarSmartDesc": "Konuya göre yapay zekâ gruplaması"
     },
     "network": {
       "title": "Ağ",
@@ -2021,6 +2051,14 @@
     },
     "mobileRelay": {
       "title": "Uzaktan Erişim",
+      "signIn": {
+        "away": "Dışarıdayken telefonunuz bu bilgisayara ulaşamaz.",
+        "soon": "Sonrasında dışarıdayken telefonunuz bu bilgisayara ulaşamaz.",
+        "key": "Aktarıcı bu bilgisayarın anahtarını reddetti",
+        "expiring": "Uzaktan Erişim oturumu {{date}} tarihinde sona eriyor",
+        "expired": "Uzaktan Erişim oturumunun süresi doldu",
+        "refused": "Aktarıcı bu bilgisayarın oturumunu reddetti"
+      },
       "description": "Aktarıcı üzerinden bağlanır, port açmanız gerekmez.",
       "relayConnection": "Aktarıcı bağlantısı",
       "deviceName": "Cihaz adı",
@@ -2398,6 +2436,10 @@
         "label": "Sonraki Tur",
         "description": "Açık konuyu sonraki prompta veya son prompttan sonra sonuna kaydır"
       },
+      "retryTurn": {
+        "label": "Kesilen turu yeniden dene",
+        "description": "Yarıda kesilen turu yeniden çalıştır, biten adımlardan devam et"
+      },
       "regenerateTitle": {
         "label": "Başlığı Yeniden Oluştur",
         "description": "Açık konuyu şu anki konuşmasına göre yeniden adlandır"
@@ -2683,7 +2725,11 @@
       "emptyHint": "Ajanı bir zamanda bir şeyler yapması için isteyin, örneğin \"her sabah 9'da gelen kutusunu özetle\".",
       "deleteTitle": "Bu planlanmış görevi silmek istiyor musunuz?",
       "deleteDesc": "Yeniden çalışmayacak. Zaten yazdığı sohbetler kalır.",
-      "postToThread": "Sonucu sohbette paylaş",
+      "chat": "Sohbet",
+      "chatNew": "Her çalıştırmada yeni sohbet",
+      "chatOwn": "Tüm çalıştırmalar aynı sohbette",
+      "chatPick": "Sohbet seç…",
+      "chatCurrent": "Şu anki sohbet",
       "move": "Başka bir sohbete taşı",
       "moveEmpty": "Hiç sohbet yok",
       "moveSearch": "Sohbetlerde ara",
@@ -3561,6 +3607,19 @@
     "git": {
       "title": "Git",
       "commitMessageLanguage": "İleti dili",
+      "defaultRemote": "Varsayılan Git uzak deposu",
+      "defaultRemoteDesc": "Boş bırakırsanız veya depoda bu uzak depo yoksa Alma birini kendisi seçer.",
+      "defaultBaseBranch": "Varsayılan temel dal",
+      "defaultBaseBranchDesc": "Projenin kendi temel dalı önceliklidir. Projede o an açık olan sürüm için HEAD yazın.",
+      "branchPrefix": "Dal öneki",
+      "branchPrefixDesc": "Yalnızca Alma'nın oluşturduğu dal adlarına uygulanır.",
+      "pushAfterCommit": "Commit'ten sonra gönder",
+      "pushAfterCommitDesc": "Masaüstü veya web Git panelindeki commit'ten sonra geçerli dalı otomatik gönderir. Asla zorla göndermez.",
+      "commitInstructions": "Commit iletisi talimatları",
+      "commitInstructionsDesc": "AI ile oluşturulan commit iletileri için ek talimatlar. En fazla 4.000 karakter.",
+      "instructionsTooLong": "Kaydedilmedi. Talimatları en fazla 4.000 karaktere kısaltın.",
+      "invalidName": "Kaydedilmedi. En fazla 100 baytlık geçerli bir Git adı kullanın.",
+      "invalidPrefix": "Kaydedilmedi. En fazla 99 baytlık geçerli bir dal öneki kullanın.",
       "poweredByAlma": "Alma tarafından destekleniyor rozeti",
       "poweredByAlmaDesc": "Alma'nın yazdığı PR açıklamaları, sorunlar ve belgeler sonuna küçük bir rozet eklenir",
       "leadFixCI": "Başarısız CI'yi konuya geri gönder",
@@ -3999,6 +4058,7 @@
     },
     "background": {
       "shelf": "Arka Plan",
+      "running": "{{count}} çalışıyor",
       "title": "Arka plan oturumları",
       "hint": "Ana listede tutmak için favorilere ekleyin",
       "banner": "Arka plan oturumu",
@@ -4179,7 +4239,28 @@
     "quota": {
       "title": "Kalan kota",
       "pin": "Kenar çubuğunda göster",
-      "unpin": "Kenar çubuğundan çıkar"
+      "unpin": "Kenar çubuğundan çıkar",
+      "off": "Kapat",
+      "offDone": "Kalan kota kapatıldı",
+      "offHint": "Artık hiçbir şey okunmuyor. Yeniden açmak için: Ayarlar → Genel → Gösterilecek özellikler."
+    },
+    "smart": {
+      "title": "Akıllı kategoriler",
+      "reclassify": "Yeniden sınıflandır",
+      "reclassifyTip": "Tüm oturumları Araç Modeli ile yeniden grupla",
+      "classifying": "Sınıflandırılıyor…",
+      "uncategorized": "Kategorisiz",
+      "noToolModel": "Akıllı sınıflandırmayı etkinleştirmek için Ayarlar'dan bir Araç Modeli yapılandırın.",
+      "openSettings": "Ayarları Aç",
+      "failed": "Akıllı sınıflandırma başarısız oldu.",
+      "categoryMenu": "Kategori seçenekleri",
+      "renameCategory": "Kategoriyi yeniden adlandır…",
+      "renameCategoryTitle": "Kategoriyi yeniden adlandır",
+      "namePlaceholder": "Kategori adı",
+      "emptyName": "Bir kategori adı girin",
+      "deleteCategory": "Kategoriyi sil",
+      "moveToCategory": "Akıllı kategori",
+      "moveToUncategorized": "Kategorisiz bölümüne taşı"
     }
   },
   "windowControls": {
@@ -6437,6 +6518,11 @@
       "groupByWorkspace": "Çalışma alanına göre grupla",
       "groupByStatus": "Duruma göre grupla",
       "wsStyle": "Çalışma alanı stili",
+      "filter": "Filtre",
+      "unreadOnly": "Yalnızca okunmamış",
+      "groupAndSort": "Grupla ve sırala",
+      "manageWorkspace": "{{name}} alanını yönet",
+      "wsStyleFilter": "Filtre simgesi",
       "wsStyleChips": "Etiketler",
       "wsStyleCards": "Kartlar",
       "wsStyleDeck": "Kart stiti",
@@ -6459,7 +6545,9 @@
       "queuePill": "{{blocked}} sizi bekliyor, {{done}} bitti",
       "mutedMark": "Sessize alındı",
       "asleep": "Uyuyor",
-      "wsStyleTree": "Ağaç"
+      "wsStyleTree": "Ağaç",
+      "grouping": "Gruplama",
+      "groupBySmart": "Akıllı kategoriler"
     },
     "scrub": {
       "label": "Zaman ve projeye göre atla",
@@ -6477,6 +6565,8 @@
       "hintWorkspace": "çalışma alanı",
       "moreAgents": "Daha fazla ajan yükleyin…",
       "defaultTip": "Yeni {{agent}} sohbeti (menü için sağ tıklayın)",
+      "defaultTipIn": "{{name}} içinde yeni {{agent}} sohbeti (menü için sağ tıklayın)",
+      "in": "{{name}} içinde yeni",
       "defaultBadge": "Varsayılan"
     },
     "sort": {
@@ -7179,6 +7269,12 @@
       "missing": "{{name}} artık {{computer}} üzerinde değil",
       "tooBig": "{{name}} 1 MB'den büyük, burada gösterilemez",
       "failed": "{{name}} {{computer}}'den alınamadı"
+    },
+    "smart": {
+      "classifyFailed": "Oturumlar sınıflandırılamadı: {{error}}",
+      "assignFailed": "Sohbet kategoriye taşınamadı: {{error}}",
+      "renameFailed": "Kategori yeniden adlandırılamadı: {{error}}",
+      "removeFailed": "Kategori silinemedi: {{error}}"
     }
   },
   "themePicker": {
@@ -7261,7 +7357,10 @@
     "paneLeft": "Sol",
     "paneRight": "Sağ",
     "paneTop": "Üst",
-    "paneBottom": "Alt"
+    "paneBottom": "Alt",
+    "goneNote": "Bu dosya artık yok. Aşağıda bu sohbette yazılanlar var.",
+    "unreachNote": "Bu dosya şu anda okunamıyor. Aşağıda bu sohbette yazılanlar var.",
+    "allChanges": "{{count}} değişikliğin tümünü göster"
   },
   "board": {
     "title": "Board'lar",
@@ -7317,6 +7416,7 @@
     "parallelMore": "Daha fazla",
     "follow": "Kişisel ajan takip eder",
     "archiveDone": "Bir kart bittiğinde sohbetini arşivle",
+    "worktrees": "Her kart için ayrı bir Git çalışma ağacı",
     "storeInProject": "Projeye kaydet",
     "syncIssues": "Issue'ları senkronize et",
     "issueLabel": "Sadece etiketli",
@@ -7366,6 +7466,122 @@
       "openFailed": "{{name}} açılamadı",
       "prev": "Önceki",
       "next": "Sonraki"
+    },
+    "worktreeBase": "Worktree temel referansı (isteğe bağlı)",
+    "view": {
+      "board": "Pano",
+      "runs": "Çalıştırmalar"
+    },
+    "overview": {
+      "short": "Tümü",
+      "title": "Tüm panolar özeti",
+      "empty": "Devam eden kart yok."
+    },
+    "verify": {
+      "command": "Doğrulama komutu",
+      "commandPh": "ör. go test ./... veya pnpm test",
+      "metric": "Hedef metrik (isteğe bağlı)",
+      "targetVal": "Hedef",
+      "frozen": "Dondurulmuş yollar",
+      "sectionTitle": "Doğrulama ve Otopilot",
+      "groupTitle": "Belirleyici doğrulama",
+      "commandDesc": "Her denemeyi yargılamak için doğrudan ana makinede çalışır",
+      "metricShort": "Hedef metrik",
+      "metricDesc": "İsteğe bağlı ölçüm metriği ve hedefi",
+      "frozenShort": "Donmuş yollar",
+      "frozenDesc": "Ajanların değiştiremeyeceği dosyalar",
+      "mode": "Verification",
+      "modeAuto": "AI Auto",
+      "modeCustom": "Custom",
+      "autoDesc": "AI automatically chooses and dry-runs the right check for each task",
+      "probeBtn": "Preview & test",
+      "autoBadge": "AI Auto",
+      "goalPh": "Optional: describe in plain language what counts as passing"
+    },
+    "autopilot": {
+      "enable": "Otopilot (doğrulanana kadar yinele)",
+      "keepOrRevert": "İyileştirmeleri koru, gerilemeleri geri al",
+      "reviewGate": "Bağlamsız inceleme kapısı",
+      "tracks": "Paralel izler",
+      "groupTitle": "Otopilot politikası",
+      "enableShort": "Otopilot",
+      "enableDesc": "Doğrulama geçene kadar otonom yinele",
+      "keepOrRevertShort": "İyileştirmeyi tut",
+      "reviewGateDesc": "Bağımsız inceleyici her diffi denetler",
+      "tracksDesc": "Ayrı worktreelerde paralel fikir dene"
+    },
+    "runs": {
+      "emptyTitle": "Henüz otopilot çalıştırması yok",
+      "emptyDesc": "Gözetimsiz yineleme ve geri alma çalıştırmak için bir doğrulama komutu ekleyin.",
+      "configure": "Doğrulamayı yapılandır",
+      "attempts": "deneme",
+      "kept": "korundu",
+      "undone": "geri alındı",
+      "replay": "Tekrar oynat",
+      "stopReplay": "Durdur",
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "stop": "Bitir",
+      "attemptStrip": "Deneme zaman çizelgesi",
+      "waitingFirst": "İlk kontrol bekleniyor…",
+      "target": "Hedef {{v}}",
+      "noMetricYet": "Temel ölçüm bekleniyor…",
+      "diff": "Diff",
+      "diffTitle": "Deneme Farkı",
+      "gitDiff": "Git Diff",
+      "verifyLog": "Doğrulama Çıktısı",
+      "reviewGate": "İnceleme Kapısı",
+      "colNext": "Sıradaki",
+      "colTrying": "Deneniyor",
+      "colKept": "Korunan",
+      "addIdeaPh": "Sıradaki fikri ekle…",
+      "addIdea": "Kuyruğa ekle",
+      "checkNow": "Şimdi doğrula",
+      "undoneCount": "{{n}} geri alındı",
+      "merge": "Birleştir",
+      "openPr": "PR Aç",
+      "noKeptYet": "Henüz korunan iyileştirme yok.",
+      "viewRun": "Çalıştırmayı gör",
+      "startAutopilot": "Otopilot",
+      "startFailed": "Otopilot başlatılamadı: {{error}}",
+      "landed": "{{branch}} uygulandı ({{result}})",
+      "status": {
+        "running": "Çalışıyor",
+        "paused": "Duraklatıldı",
+        "completed": "Tamamlandı",
+        "stopped": "Durduruldu",
+        "needs_you": "Seni bekliyor"
+      },
+      "baseline": "Taban",
+      "crash": "Hata",
+      "rejected": "Reddedildi",
+      "rework": "Düzenleme",
+      "cost": "Maliyet",
+      "reviewPass": "Geçti",
+      "reviewFail": "Düzenle",
+      "noUndoneYet": "Geri alınan deneme yok.",
+      "track": {
+        "editing": "Düzenleniyor",
+        "verifying": "Doğrulanıyor",
+        "reviewing": "İnceleniyor",
+        "provisioning": "Hazırlanıyor",
+        "idle": "Boşta"
+      },
+      "keptOfTotal": "Tutulan / Toplam"
+    },
+    "dlg": {
+      "tabGeneral": "Genel",
+      "basics": "Temel",
+      "defaults": "Varsayılanlar",
+      "storage": "Depolama",
+      "scheduling": "Zamanlama",
+      "autoRunDesc": "Yapılacak kartları otomatik başlat",
+      "pauseDesc": "Yoğun saatlerde otomatik başlatmayı duraklat",
+      "followDesc": "İlerlemeyi izle ve özetle",
+      "worktreesDesc": "Paralel düzenlemeleri ayrı dallara ayır",
+      "worktreeBase": "Temel referans",
+      "worktreeBaseDesc": "Yeni worktree başlangıç referansı",
+      "sync": "Eşitleme"
     }
   },
   "liveTranslate": {
@@ -7641,7 +7857,7 @@
     },
     "obj": {
       "remove": "Kaldır",
-      "add": "Bir komut ekle, ör. go test ./..."
+      "add": "Describe what counts as done, e.g. all unit tests pass and build succeeds"
     },
     "signoff": "İnceleyici onaylar",
     "filter": {
@@ -7849,6 +8065,15 @@
     "note": {
       "brief": "Operasyon özeti",
       "update": "Operasyon güncellemesi"
+    },
+    "plainTerms": "Standart mühendislik terimleri",
+    "plain": {
+      "cmd": "Lider",
+      "eng": "Geliştirici",
+      "rev": "İnceleyici",
+      "sco": "Keşif",
+      "deploy": "Çalıştırmayı başlat",
+      "deleteTeam": "Ekibi sil"
     }
   },
   "bots": {

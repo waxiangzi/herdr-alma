@@ -275,6 +275,15 @@
             "unsupported": "{{model}} には Fast モードがありません"
         },
         "branchFailed": "ブランチを作成できませんでした",
+        "postBack": {
+            "send": "「{{title}}」に送る",
+            "sendPlain": "元の会話に送る",
+            "sent": "「{{title}}」に送りました",
+            "sentPlain": "元の会話に送りました",
+            "busy": "会話が処理中です。少し待ってからもう一度お試しください",
+            "gone": "会話は削除されています",
+            "failed": "返信を送れませんでした"
+        },
         "forkCommand": {
             "description": "最新のメッセージまでをコピーした新しいチャットに分岐します"
         },
@@ -355,7 +364,7 @@
         "askAnything": "何でも聞いてください — @ でファイル、/ でコマンド",
         "expandComposer": "入力欄を広げる",
         "collapseComposer": "入力欄を元に戻す",
-        "moreOptions": "その他のオプション",
+        "addMenu": "ファイルの追加など",
         "scheduledSend": {
             "menu": "予約送信…",
             "title": "予約送信",
@@ -586,6 +595,9 @@
             "submitDenyReason": "拒否理由を送信",
             "alwaysAllowChat": "このチャットでは常に許可",
             "revoked": "このチャットは再びツールの許可を確認します",
+            "askDetail": "ツールの実行前に確認します",
+            "autoDetail": "危険なコマンドだけ確認します",
+            "bypassDetail": "このチャットでは確認しません",
             "reasonRule": "この種のコマンドは、ファイルの削除や上書き、リポジトリの変更、ソフトウェアのインストールを行う可能性があります。",
             "reasonUnchecked": "Alma はこのコマンドを自動でチェックできなかった（ツールモデル未設定、またはチェックの失敗）ため、先に確認しています。",
             "riskLow": "低リスク",
@@ -958,6 +970,14 @@
         "voice": {
             "pause": "一時停止",
             "play": "再生"
+        },
+        "skillsCommandsAndPrompts": "スキル・コマンド・プロンプト",
+        "skillsAndCommands": "スキルとコマンド",
+        "skillsAndPrompts": "スキルとプロンプト",
+        "slash": {
+            "allSkills": "すべてのスキル",
+            "allCommands": "すべてのコマンド",
+            "allPrompts": "すべてのプロンプト"
         }
     },
     "reasoning": {
@@ -1247,6 +1267,7 @@
         },
         "generalGroups": {
             "models": "モデル",
+            "permissions": "ツールの権限",
             "behavior": "動作",
             "system": "システム"
         },
@@ -1356,7 +1377,10 @@
             "joinDiscord": "Discord に参加",
             "help": "ヘルプ",
             "checkNow": "今すぐ確認",
-            "feedbackTitle": "フィードバック"
+            "feedbackTitle": "フィードバック",
+            "mobileApp": "モバイルアプリ",
+            "openTestFlight": "TestFlight を開く",
+            "downloadAPK": "APK をダウンロード"
         },
         "memory": {
             "title": "メモリー",
@@ -1607,6 +1631,7 @@
             "openLogFolder": "ログフォルダを開く",
             "permissionRequest": {
                 "autoApprove": "すべてのツールリクエストを自動承認",
+                "defaultMode": "デフォルトの権限モード",
                 "highRiskOnly": "高リスクのコマンドのみ確認"
             },
             "analytics": {
@@ -1672,6 +1697,8 @@
             "acpProviderDesc": "Codex CLI や Gemini CLI など、設定済みの ACP provider を使います。",
             "manageProviders": "Providers を管理",
             "editor": "ワークスペースを開くアプリ",
+            "editorChoose": "アプリを選択…",
+            "editorNotApp": "{{name}} は開けるアプリではありません",
             "noAcpProviders": "ACP provider はまだ設定されていません。"
         },
         "channels": {
@@ -1735,6 +1762,9 @@
             "acpIdleTimeoutMinutes": "ACPエージェントのアイドル終了時間",
             "acpIdleTimeoutDesc": "次のメッセージで、対応するエージェントはセッションを再開します",
             "acpMaxIdleSessions": "保持するアイドルACPエージェント数",
+            "codexEphemeralChats": "チャットで一時的なCodexセッションを使う",
+            "codexEphemeralDesc": "Codex（ACP）は~/.codex/sessionsに記録を残さず、チャットはAlmaに残ります。codex-acp 2.17以降が必要です",
+            "codexEphemeralScheduled": "スケジュールタスクで一時的なCodexセッションを使う",
             "imageOffloadAt": "リクエストに残す画像数",
             "imageOffloadDesc": "リクエスト内の画像がこの数に達すると、古い半分をファイルパスとして送ります。0 = しない",
             "showTokenUsage": "トークン使用量を表示",
@@ -1926,7 +1956,11 @@
             "addLabel": "ラベルを追加",
             "noLabels": "ラベルがまだ作成されていません",
             "deleteLabelTitle": "ラベルを削除",
-            "deleteLabelDesc": "このラベルを削除してもよろしいですか？このラベルを使用している会話はタグ付けされなくなります。"
+            "deleteLabelDesc": "このラベルを削除してもよろしいですか？このラベルを使用している会話はタグ付けされなくなります。",
+            "sidebarSmart": "スマート",
+            "sidebarSmartDesc": "ツールモデルでトピック別に自動分類",
+            "translucentGlass": "半透明ガラス",
+            "translucentGlassDesc": "サイドバーやダークパネルの背後にデスクトップを柔らかく透かします"
         },
         "network": {
             "title": "ネットワーク",
@@ -2007,6 +2041,14 @@
         },
         "mobileRelay": {
             "title": "リモートアクセス",
+            "signIn": {
+                "away": "外出先のスマホからこのコンピュータに接続できません。",
+                "soon": "期限を過ぎると、外出先のスマホから接続できなくなります。",
+                "key": "リレーがこのコンピュータのキーを拒否しました",
+                "expiring": "リモートアクセスのサインインは{{date}}に期限が切れます",
+                "expired": "リモートアクセスのサインインの期限が切れました",
+                "refused": "リレーがこのコンピュータのサインインを拒否しました"
+            },
             "description": "リレー経由で接続するため、ポートを開ける必要はありません。",
             "relayConnection": "リレー接続",
             "deviceName": "デバイス名",
@@ -2384,6 +2426,10 @@
                 "label": "次のターン",
                 "description": "開いているスレッドを次のプロンプトへ、最後のあとは末尾へスクロール"
             },
+            "retryTurn": {
+                "label": "中断したターンを再試行",
+                "description": "途中で切れたターンをもう一度実行し、完了済みの手順があれば続きから進める"
+            },
             "regenerateTitle": {
                 "label": "タイトルを再生成",
                 "description": "開いているスレッドに、今の会話から名前を付け直す"
@@ -2565,7 +2611,9 @@
             "createTheme": "テーマを作成",
             "createWithAI": "AI で作成",
             "createWithAIPrompt": "theme-creator スキルを使って、カスタム Alma テーマの作成を順を追って案内してください。",
-            "win98Trail": "ウィンドウ残像トレイル"
+            "win98Trail": "ウィンドウ残像トレイル",
+            "qq2006Sounds": "QQ 2006 効果音",
+            "qq2006Audition": "サウンド試聴"
         },
         "themeEditor": {
             "createTitle": "テーマを作成",
@@ -2669,7 +2717,11 @@
             "emptyHint": "エージェントに「毎朝 9 時に受信箱を要約して」のように頼むと作成されます。",
             "deleteTitle": "このスケジュールタスクを削除しますか？",
             "deleteDesc": "今後は実行されません。作成済みのスレッドは残ります。",
-            "postToThread": "結果を会話に投稿",
+            "chat": "会話",
+            "chatNew": "実行ごとに新しい会話",
+            "chatOwn": "すべての実行を同じ会話で",
+            "chatPick": "会話を選択…",
+            "chatCurrent": "現在の会話",
             "move": "別の会話に移動",
             "moveEmpty": "会話がありません",
             "moveSearch": "会話を検索",
@@ -4008,10 +4060,19 @@
         "quota": {
             "title": "利用枠の残り",
             "pin": "サイドバーに表示",
-            "unpin": "サイドバーに表示しない"
+            "unpin": "サイドバーに表示しない",
+            "off": "オフにする",
+            "offDone": "利用枠の残りをオフにしました",
+            "offHint": "今後は読み取りません。設定 → 一般 → 表示する機能 で戻せます。",
+            "windowLeft": "期間残り {{pct}}",
+            "machine": "マシン",
+            "cpu": "CPU",
+            "memory": "メモリ",
+            "disk": "ディスク"
         },
         "background": {
             "shelf": "バックグラウンド",
+            "running": "{{count}}件を実行中",
             "title": "バックグラウンドセッション",
             "hint": "お気に入りにするとメインリストに残ります",
             "banner": "バックグラウンドセッション",
@@ -4186,6 +4247,36 @@
             "archiveGroup": "グループをアーカイブ",
             "ungroupAll": "グループを解除",
             "menu": "グループオプション"
+        },
+        "smart": {
+            "title": "スマート分類",
+            "reclassify": "再分類",
+            "reclassifyTip": "ツールモデルですべてのセッションを再分類します",
+            "classifying": "分類中…",
+            "uncategorized": "未分類",
+            "noToolModel": "スマート分類を有効にするには、設定でツールモデルを構成してください。",
+            "openSettings": "設定を開く",
+            "failed": "スマート分類に失敗しました。",
+            "categoryMenu": "カテゴリー操作",
+            "renameCategory": "カテゴリー名を変更…",
+            "renameCategoryTitle": "カテゴリー名を変更",
+            "namePlaceholder": "カテゴリー名",
+            "emptyName": "カテゴリー名を入力してください",
+            "deleteCategory": "カテゴリーを削除",
+            "moveToCategory": "スマート分類",
+            "moveToUncategorized": "未分類に移動"
+        },
+        "undo": {
+            "inline": "{{label}} · {{key}} で元に戻す",
+            "done": "完了",
+            "archived": "アーカイブ済み",
+            "archivedCount": "{{count}} 件をアーカイブ"
+        },
+        "done": {
+            "archiveAll": "すべてアーカイブ",
+            "archiveAllTitle": "完了した {{count}} 件のチャットをアーカイブしますか？",
+            "archiveAllTitleOne": "完了したチャットをアーカイブしますか？",
+            "archiveAllDesc": "アーカイブからいつでも確認できます。"
         }
     },
     "windowControls": {
@@ -6433,6 +6524,11 @@
             "groupByWorkspace": "ワークスペースでまとめる",
             "groupByStatus": "状態でまとめる",
             "wsStyle": "ワークスペースの表示",
+            "filter": "フィルター",
+            "unreadOnly": "未読のみ",
+            "groupAndSort": "グループと並べ替え",
+            "manageWorkspace": "{{name}} を管理",
+            "wsStyleFilter": "フィルターアイコン",
             "wsStyleChips": "チップ",
             "wsStyleCards": "カード",
             "wsStyleDeck": "デッキ",
@@ -6455,7 +6551,9 @@
             "later": "あとで",
             "queuePill": "{{blocked}} 件が対応待ち、{{done}} 件が完了",
             "mutedMark": "ミュート中",
-            "asleep": "スリープ中"
+            "asleep": "スリープ中",
+            "grouping": "グループ化",
+            "groupBySmart": "スマート分類"
         },
         "scrub": {
             "label": "時間とプロジェクトで移動",
@@ -6473,6 +6571,8 @@
             "hintWorkspace": "ワークスペース",
             "moreAgents": "エージェントを追加…",
             "defaultTip": "新しい {{agent}} チャット（右クリックでメニュー）",
+            "defaultTipIn": "{{name}} に新しい {{agent}} チャット（右クリックでメニュー）",
+            "in": "{{name}} に新規作成",
             "defaultBadge": "既定"
         },
         "sort": {
@@ -7162,13 +7262,20 @@
             "section": "完了",
             "back": "リストに戻しました",
             "busy": "このチャットはまだ終わっていません",
-            "changeFailed": "完了を更新できませんでした: {{error}}"
+            "changeFailed": "完了を更新できませんでした: {{error}}",
+            "archiveAllDesc": "過去のチャットからいつでも確認できます。"
         },
         "widget": {
             "thisComputer": "このコンピュータ",
             "missing": "{{name}} は{{computer}}にもうありません",
             "tooBig": "{{name}} は 1 MB を超えているため、ここには表示できません",
             "failed": "{{computer}}から {{name}} を取得できませんでした"
+        },
+        "smart": {
+            "classifyFailed": "セッションを分類できませんでした：{{error}}",
+            "assignFailed": "チャットをカテゴリーに移動できませんでした：{{error}}",
+            "renameFailed": "カテゴリー名を変更できませんでした：{{error}}",
+            "removeFailed": "カテゴリーを削除できませんでした：{{error}}"
         }
     },
     "themePicker": {
@@ -7251,7 +7358,10 @@
         "paneLeft": "左",
         "paneRight": "右",
         "paneTop": "上",
-        "paneBottom": "下"
+        "paneBottom": "下",
+        "goneNote": "このファイルはもうありません。以下はこのチャットで書かれた内容です。",
+        "unreachNote": "このファイルは今読み込めません。以下はこのチャットで書かれた内容です。",
+        "allChanges": "{{count}} 件の変更をすべて表示"
     },
     "board": {
         "title": "ボード",
@@ -7307,6 +7417,7 @@
         "parallelMore": "増やす",
         "follow": "パーソナルエージェントが追跡",
         "archiveDone": "完了したカードのチャットをアーカイブ",
+        "worktrees": "カードごとに Git ワークツリーを使う",
         "storeInProject": "プロジェクトに保存",
         "syncIssues": "Issue を同期",
         "issueLabel": "ラベルで絞り込む",
@@ -7356,6 +7467,122 @@
             "openFailed": "{{name}} を開けませんでした",
             "prev": "前へ",
             "next": "次へ"
+        },
+        "worktreeBase": "ワークツリーのベース参照（任意）",
+        "view": {
+            "board": "ボード",
+            "runs": "実行"
+        },
+        "overview": {
+            "short": "全体",
+            "title": "全ボード概要",
+            "empty": "進行中のカードはありません。"
+        },
+        "verify": {
+            "command": "検証コマンド",
+            "commandPh": "例: go test ./... または pnpm test",
+            "metric": "目標指標（任意）",
+            "targetVal": "目標値",
+            "frozen": "変更禁止パス",
+            "sectionTitle": "検証とオートパイロット",
+            "groupTitle": "確定的な検証",
+            "commandDesc": "ホストが直接実行して各試行を判定",
+            "metricShort": "目標指標",
+            "metricDesc": "任意のベンチマーク指標と目標値",
+            "frozenShort": "凍結パス",
+            "frozenDesc": "エージェントが編集できないファイル",
+            "mode": "Verification",
+            "modeAuto": "AI Auto",
+            "modeCustom": "Custom",
+            "autoDesc": "AI automatically chooses and dry-runs the right check for each task",
+            "probeBtn": "Preview & test",
+            "autoBadge": "AI Auto",
+            "goalPh": "Optional: describe in plain language what counts as passing"
+        },
+        "autopilot": {
+            "enable": "オートパイロット（検証通過まで反復）",
+            "keepOrRevert": "改善を保持し、後退を元に戻す",
+            "reviewGate": "ゼロコンテキスト審査ゲート",
+            "tracks": "並列トラック",
+            "groupTitle": "オートパイロット方針",
+            "enableShort": "オートパイロット",
+            "enableDesc": "検証に通るまで自動で反復",
+            "keepOrRevertShort": "改善を保持・悪化を戻す",
+            "reviewGateDesc": "独立レビュアーが差分を検査",
+            "tracksDesc": "別々の worktree で並行探索"
+        },
+        "runs": {
+            "emptyTitle": "オートパイロットの実行はまだありません",
+            "emptyDesc": "ボードまたはカードに検証コマンドを設定すると、無人で改善・ロールバックの反復を実行できます。",
+            "configure": "検証を設定",
+            "attempts": "試行",
+            "kept": "採用",
+            "undone": "取消",
+            "replay": "リプレイ",
+            "stopReplay": "リプレイ停止",
+            "pause": "一時停止",
+            "resume": "再開",
+            "stop": "停止",
+            "attemptStrip": "試行タイムライン",
+            "waitingFirst": "最初のチェックポイントを待機中…",
+            "target": "目標 {{v}}",
+            "noMetricYet": "ベースライン計測中…",
+            "diff": "差分",
+            "diffTitle": "試行の差分",
+            "gitDiff": "Git 差分",
+            "verifyLog": "検証ログ",
+            "reviewGate": "審査ゲート",
+            "colNext": "次",
+            "colTrying": "試行中",
+            "colKept": "採用済み",
+            "addIdeaPh": "次のアイデアを追加…",
+            "addIdea": "キューに追加",
+            "checkNow": "今すぐ検証",
+            "undoneCount": "{{n}} 件取消",
+            "merge": "マージ",
+            "openPr": "PR を作成",
+            "noKeptYet": "採用された改善はまだありません。",
+            "viewRun": "実行を見る",
+            "startAutopilot": "オートパイロット",
+            "startFailed": "オートパイロットを開始できませんでした: {{error}}",
+            "landed": "{{branch}} を統合しました ({{result}})",
+            "status": {
+                "running": "実行中",
+                "paused": "一時停止",
+                "completed": "完了",
+                "stopped": "停止",
+                "needs_you": "確認が必要"
+            },
+            "baseline": "ベースライン",
+            "crash": "失敗",
+            "rejected": "却下",
+            "rework": "手直し",
+            "cost": "コスト",
+            "reviewPass": "合格",
+            "reviewFail": "要修正",
+            "noUndoneYet": "取り消された試行はありません。",
+            "track": {
+                "editing": "編集中",
+                "verifying": "検証中",
+                "reviewing": "レビュー中",
+                "provisioning": "準備中",
+                "idle": "待機"
+            },
+            "keptOfTotal": "採用 / 総試行"
+        },
+        "dlg": {
+            "tabGeneral": "一般",
+            "basics": "基本",
+            "defaults": "デフォルト",
+            "storage": "保存とアーカイブ",
+            "scheduling": "自動実行",
+            "autoRunDesc": "To do カードを自動で開始",
+            "pauseDesc": "ピーク時間帯は自動開始を停止",
+            "followDesc": "進捗を追跡してレポート",
+            "worktreesDesc": "並列編集を別ブランチに分離",
+            "worktreeBase": "ベース参照",
+            "worktreeBaseDesc": "新しい worktree の起点",
+            "sync": "同期"
         }
     },
     "liveTranslate": {
@@ -7635,7 +7862,7 @@
         },
         "obj": {
             "remove": "削除",
-            "add": "コマンドを追加（例：go test ./...）"
+            "add": "Describe what counts as done, e.g. all unit tests pass and build succeeds"
         },
         "signoff": "レビュアーの承認",
         "filter": {
@@ -7839,6 +8066,15 @@
             "pincer": "領域ごとに分けて同時に",
             "race": "同じ課題を並走、最良を採用",
             "cover": "一歩ごとにチェック"
+        },
+        "plainTerms": "標準エンジニア用語を使う",
+        "plain": {
+            "cmd": "リード",
+            "eng": "ビルダー",
+            "rev": "レビュアー",
+            "sco": "探索",
+            "deploy": "実行を開始",
+            "deleteTeam": "チームを削除"
         }
     },
     "serverProblem": {
@@ -7951,5 +8187,55 @@
         "errorAuth": "Web ページを公開するには、サインインするか「設定 → データ」で共有サーバートークンを設定してください。",
         "errorUnreachable": "共有サーバーに接続できませんでした。ネットワーク接続または「設定 → データ」の共有サーバー URL を確認してください。",
         "openShareSettings": "共有設定"
+    },
+    "qq2006": {
+        "tagline": "今日もコードを書こう",
+        "groupPrefix": "グループ: {{name}}",
+        "online": "オンライン",
+        "onlineTip": "取り込み中に切替（QQ 2006 効果音をミュート）",
+        "busy": "取り込み中",
+        "busyTip": "オンラインに切替（QQ 2006 効果音を有効）",
+        "svcZone": "スペース",
+        "svcZoneMsg": "スペースの人気が +1 されました。おかえりなさい！",
+        "svcMail": "受信箱",
+        "svcMailEmpty": "未読のスレッドはありません",
+        "svcPet": "ペット",
+        "svcPetMsg": "お帰りなさい！エージェントたちを見守っています。",
+        "svcMusic": "クラシック通知音を試聴",
+        "svcGame": "マインスイーパー",
+        "menu": "メニュー",
+        "find": "検索",
+        "findTip": "スレッドとコマンドを検索",
+        "safetyPrefix": "QQ 安全ヒント: {{tip}}",
+        "chattingWith": "Alma とチャット中",
+        "toolSound": "メッセージ通知音を試聴",
+        "toolNudge": "ウィンドウを揺らす",
+        "toolSkin": "テーマを切替",
+        "typing": "入力中…",
+        "folderPrefix": "フォルダ: {{path}}",
+        "statusOnline": "オンライン · 未読なし",
+        "statusUnread": "未読 {{count}} 件",
+        "statusTyping": "{{count}} 件入力中…",
+        "statusWelcome": "QQ 2006 for Alma",
+        "muteTip": "QQ 2006 効果音をミュート",
+        "unmuteTip": "QQ 2006 効果音をオン",
+        "systemNotice": "QQ システム通知",
+        "windowTitle": "QQ 2006",
+        "chatTitle": "{{name}} とチャット中",
+        "dockTitle": "QQ ツールボックス",
+        "dockMin": "パネルを閉じる",
+        "winMin": "チャットウィンドウを最小化",
+        "winMax": "チャットウィンドウを最大化/元に戻す",
+        "winClose": "チャットウィンドウを閉じる",
+        "badgeTyping": "相手が入力中…",
+        "badgeWaiting": "返信待ち!",
+        "switchSkin": "スキン",
+        "sfxMsg": "ビープ",
+        "sfxKnock": "ノック",
+        "sfxCough": "アラート"
+    },
+    "lightbox": {
+        "hintSingle": "スクロールで拡大縮小 · Esc で閉じる",
+        "hintMulti": "← → で切替 · スクロールで拡大縮小 · Esc で閉じる"
     }
 }
